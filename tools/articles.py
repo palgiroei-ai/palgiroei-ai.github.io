@@ -144,3 +144,10 @@ ARTICLES["youth-finger-pain"] = dict(
              ("פציעות וגורמי סיכון אצל מטפסים תחרותיים צעירים (2022)", "https://doi.org/10.1016/j.wem.2021.09.005"),
              ("נפח אימון, התמחות ופציעות אצל נוער בספורט (2017)", "https://doi.org/10.1177/0363546517690848"),
              ("תיאור מקרה: פציעת לוחית גדילה אצל מטפס צעיר", "https://eprints.leedsbeckett.ac.uk/id/eprint/6405/")])
+
+# The home page section shows these, in this order (up to three; Roei picks): (slug, small topic label, one line)
+FEATURED = [
+    ("youth-finger-pain", "להורים", "למה אצל מתבגרים כאב באצבע הוא סיבה לבדיקה, ואיך מורידים את הסיכון."),
+    ("finger-pain-climbing", "פציעות", "איך מזהים פציעת פולי, מתי נבדקים ואיך חוזרים לקיר בהדרגה."),
+    ("finger-strength-training", "אימון", "מתי מתחילים, איך מעלים עומס ואילו טעויות מובילות לפציעה."),
+]

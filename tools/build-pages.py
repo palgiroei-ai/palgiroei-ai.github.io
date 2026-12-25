@@ -3,7 +3,7 @@ Run: python3 tools/build-pages.py   (from the repo root). Edit the texts here, n
 Facts only: everything here already appears on the site or was approved by Roei. No prices, no promises of results."""
 import datetime, html, json, os, re, sys
 sys.path.insert(0, os.path.dirname(__file__))
-from articles import ARTICLES
+from articles import ARTICLES, FEATURED
 ARTICLES = {k: v for k, v in ARTICLES.items() if not v.get("draft")}
 
 SITE = "https://palgitraining.com"
@@ -328,6 +328,24 @@ home = open("index.html").read()
 block = "<!-- seo:start (tools/build-pages.py) -->\n" + f'<link rel="canonical" href="{SITE}/">' + HREFLANG + "\n" + ld([WEBSITE, BUSINESS, PERSON]) + "\n<!-- seo:end -->"
 new, n = re.subn(r"<!-- seo:start.*?<!-- seo:end -->", lambda m: block, home, flags=re.S)
 assert n == 1, "seo markers missing in index.html"
+rows = "\n".join(f'''      <li><a class="read__row" href="/articles/{s}/">
+        <span class="read__topic">{topic}</span>
+        <span class="read__main"><strong>{ARTICLES[s]["h1"]}</strong><span>{line}</span></span>
+      </a></li>''' for s, topic, line in FEATURED[:3])
+section = f'''<!-- articles:start (tools/build-pages.py) -->
+  <section id="articles" class="read" data-sc-act="flow" data-sc-drift="#f5f1ea">
+    <div class="read__head">
+      <h2 class="h2">מהקיר ומהקליניקה.</h2>
+      <p class="body">מאמרים קצרים על אימון, אצבעות ופציעות, על בסיס מחקר.</p>
+    </div>
+    <ul class="read__list">
+{rows}
+    </ul>
+    <a class="read__all" href="/articles/">לכל המאמרים</a>
+  </section>
+  <!-- articles:end -->'''
+new, n = re.subn(r"<!-- articles:start.*?<!-- articles:end -->", lambda m: section, new, flags=re.S)
+assert n == 1, "articles markers missing in index.html"
 write("index.html", new)
 
 urls = ["/"] + [f"/{s}/" for s in PAGES] + ["/articles/"] + [f"/articles/{s}/" for s in ARTICLES] + ["/en/", "/accessibility.html", "/privacy.html", "/terms.html"]
