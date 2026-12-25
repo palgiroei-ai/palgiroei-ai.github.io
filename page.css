@@ -529,6 +529,12 @@ body { line-height: 1.7; letter-spacing: 0; }
   --sc-ink: #f5f1ea; --sc-ink-soft: #d9d2e9; --sc-accent: #c8a27a; --sc-hairline: rgb(245 241 234 / 0.2);
 }
 
+@media (min-width: 861px) {
+  #articles { padding-block: clamp(3.5rem, 5vw, 5rem); row-gap: var(--sc-4); }
+  #articles .read__row { padding: var(--sc-4) 0; }
+  #articles .read__main > span { margin-top: var(--sc-1); }
+}
+
 /* ---------------------------------------------------------------- voices -- */
 .voices figure { margin: 0; padding: var(--sc-5) 0; border-bottom: 1px solid var(--sc-hairline); }
 .voices blockquote { margin: 0; font-size: var(--sc-t-lg); font-weight: 500; line-height: 1.5; text-wrap: pretty; }
