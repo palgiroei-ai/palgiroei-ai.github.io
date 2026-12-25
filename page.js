@@ -15,6 +15,25 @@
     });
   }
 
+  // Phone: the first section is not tied to the scroll. Safari scrolls on its own thread, so
+  // anything repositioned by script lags the finger and looks choppy. Here it is plain page
+  // flow, and CSS plays the entrance by itself (see "hero, phone" in page.css).
+  if (phone) {
+    var heroEl = document.getElementById('hero');
+    ['data-sc-act', 'data-sc-span', 'data-sc-drift'].forEach(function (a) { heroEl.removeAttribute(a); });
+    heroEl.querySelectorAll('[data-sc-stage], [data-sc-cue]').forEach(function (el) {
+      ['data-sc-stage', 'data-sc-cue', 'data-sc-kinetic'].forEach(function (a) { el.removeAttribute(a); });
+    });
+    var second = heroEl.querySelector('.hero__second');
+    if (!reduce && 'IntersectionObserver' in window) {
+      second.classList.add('is-waiting');
+      new IntersectionObserver(function (es, io) {
+        if (!es[es.length - 1].isIntersecting) return;
+        io.disconnect(); second.classList.remove('is-waiting');
+      }, { rootMargin: '0px 0px -35% 0px' }).observe(second);
+    }
+  }
+
   var api = SC.mount(document.body);
   var act = function (id) {
     var el = document.getElementById(id);
@@ -366,7 +385,7 @@
   var last = performance.now(), lastPeakP = -1;
   function frame(now) {
     var dt = Math.min((now - last) / 1000, 0.05); last = now;
-    if (hero.live && !reduce && !phone) drawMotes(dt, hero.p);
+    if (hero && hero.live && !reduce && !phone) drawMotes(dt, hero.p);
     if (mark && mark.raw !== undefined) drawMark(dt);
     if (peak.live) {
       var moved = Math.abs(ptr.tx - ptr.x) + Math.abs(ptr.ty - ptr.y) > 0.5;

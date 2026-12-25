@@ -239,6 +239,48 @@ body { line-height: 1.7; letter-spacing: 0; }
   .hero__sub { font-size: var(--sc-t-base); }
 }
 
+.hero__first, .hero__second { display: contents; }
+/* hero, phone: ordinary page flow plus one entrance that CSS plays on its own, off the main
+   thread. Nothing here follows the scroll position, so it cannot stutter against the finger. */
+@media (max-width: 860px) {
+  .hero { height: auto !important; }
+  .hero .hero__stage { position: relative; height: auto; overflow: clip; }
+  .hero__first, .hero__second { display: block; position: relative; overflow: clip; }
+  .hero__first { height: 100svh; min-height: 34rem; }
+  .hero__scene { opacity: 1; transform: none; will-change: auto; }
+  .hero__wall { transform: none; will-change: auto; animation: hero-wall 2.2s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  /* he hangs from the rung: the body swings around the hand and settles (under 5s) */
+  .hero__climber { transform: none; will-change: auto; animation: hero-hang 4.6s linear both; }
+  .hero__name-wrap { transform: none; animation: hero-up 900ms 150ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .hero__copy { animation: hero-up 900ms 320ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .hero__scrim { background:
+      linear-gradient(to bottom, color-mix(in oklab, var(--sc-canvas) 62%, transparent) 0%, transparent 13%),
+      linear-gradient(to top, var(--sc-canvas) 0%, color-mix(in oklab, var(--sc-canvas) 86%, transparent) max(30%, 17rem), transparent max(56%, 25rem)); }
+  .hero__second { padding-bottom: var(--sc-6); }
+  .hero__coach { position: relative; left: 0; top: 0; margin: 0; width: 100%; height: min(125vw, 82svh); aspect-ratio: auto;
+    opacity: 1; transform: none; will-change: auto; transition: opacity 900ms ease-out, transform 1100ms cubic-bezier(0.22, 1, 0.36, 1); }
+  .hero__coach img { object-position: 52% 45%; }
+  .hero__coach::after { content: ""; position: absolute; inset: 0;
+    background: linear-gradient(to bottom, var(--sc-canvas) 0%, transparent 16%, transparent 72%, var(--sc-canvas) 100%); }
+  .hero__next { position: relative; inset: auto; opacity: 1; padding: 0 var(--sc-gutter); margin-top: calc(-1 * var(--sc-5)); }
+  .hero__next-title > span { transform: none; transition: transform 900ms 250ms cubic-bezier(0.22, 1, 0.36, 1); }
+  .is-waiting .hero__coach { opacity: 0; transform: translate3d(0, 28px, 0); }
+  .is-waiting .hero__next-title > span { transform: translate3d(0, 110%, 0); }
+  @keyframes hero-wall { from { transform: scale(1.08); } to { transform: none; } }
+  @keyframes hero-up { from { opacity: 0; transform: translate3d(0, 26px, 0); } to { opacity: 1; transform: none; } }
+  @keyframes hero-hang {
+    0% { transform: rotate(-3.4deg); animation-timing-function: ease-in-out; }
+    22% { transform: rotate(2.3deg); animation-timing-function: ease-in-out; }
+    43% { transform: rotate(-1.5deg); animation-timing-function: ease-in-out; }
+    63% { transform: rotate(0.9deg); animation-timing-function: ease-in-out; }
+    82% { transform: rotate(-0.4deg); animation-timing-function: ease-in-out; }
+    100% { transform: none; }
+  }
+}
+@media (max-width: 860px) and (prefers-reduced-motion: reduce) {
+  .hero__wall, .hero__climber, .hero__name-wrap, .hero__copy { animation: none; }
+}
+
 /* ----------------------------------------------------------------- who -- */
 .who { padding: var(--sc-5) var(--sc-gutter) var(--sc-section); max-width: var(--sc-maxw); margin-inline: auto; }
 .who__grid { width: min(36rem, 100%); }
@@ -345,6 +387,28 @@ body { line-height: 1.7; letter-spacing: 0; }
   .svc__item { width: min(76vw, 19rem); opacity: 1; }
   .svc__item img { aspect-ratio: 5 / 4; box-shadow: none; }
 }
+
+/* each service is one white card, tappable anywhere, with a visible button */
+.svc__item {
+  position: relative; display: flex; flex-direction: column; overflow: hidden;
+  background: var(--sc-surface); border: 1px solid var(--sc-hairline); border-radius: 14px; box-shadow: var(--sc-e1);
+  padding: 0 1.25rem 1.25rem; transition: box-shadow 200ms var(--sc-ease-out);
+}
+.svc__item img { width: calc(100% + 2.5rem); max-width: none; margin-inline: -1.25rem; aspect-ratio: 5 / 4; object-position: 50% 25%; border-radius: 0; box-shadow: none; }
+.svc__item h3 a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.svc__item h3 a:focus-visible { outline: none; }
+.svc__item:has(a:focus-visible) { outline: 3px solid var(--sc-accent); outline-offset: 3px; }
+.svc__more {
+  display: flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 3rem; margin-top: auto;
+  border-radius: 6px; background: var(--purple); color: var(--sc-canvas); font-weight: 700;
+}
+.svc__item > :nth-last-child(2) { margin-bottom: var(--sc-4) !important; }
+.svc__more svg { width: 1.2em; height: 1.2em; transition: transform 200ms var(--sc-ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .svc__item:hover { box-shadow: var(--sc-e3); }
+  .svc__item:hover .svc__more svg { transform: translateX(-5px); }
+}
+.svc__item:active .svc__more { opacity: 0.85; }
 
 /* ---------------------------------------------------------------- peak -- */
 .peak__stage { --sc-ink: #f5f1ea; --sc-accent: var(--tan); background: var(--purple); color: var(--sc-ink); }
@@ -564,5 +628,4 @@ body { line-height: 1.7; letter-spacing: 0; }
 .foot a { color: var(--sc-ink); }
 /* service card titles lead to the service pages */
 .svc__item h3 a { color: inherit; text-decoration: none; }
-.svc__item h3 a::after { content: " ‹"; color: var(--sc-accent); }
 .svc__item h3 a:hover { text-decoration: underline; text-underline-offset: 0.2em; }

@@ -145,3 +145,19 @@ footer a { color: var(--ink); }
 .service main:has(.band) .wrap { max-width: 64rem; }
 .service main:has(.band) .lead { max-width: 44rem; }
 .wall, .band .shots { scrollbar-width: thin; scrollbar-color: var(--tan) transparent; }
+
+.intro { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(1.5rem, 5vw, 4rem); align-items: center; margin-bottom: 2rem; }
+.intro--solo { grid-template-columns: 1fr; margin-bottom: 0; }
+.service .intro figure { margin: 0; }
+.band--next { margin-top: 0; }
+.cards--even { grid-template-columns: 1fr 1fr; }
+.cards.cards--even li { grid-column: auto; }
+.cards--num { counter-reset: n; }
+.cards--num li { counter-increment: n; }
+.cards--num li::before { content: counter(n); display: block; color: var(--accent); font-weight: 800; font-size: 1.5rem; line-height: 1.2; }
+.nums { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.5rem; }
+.nums li { margin: 0; color: #d9d2e9; line-height: 1.45; }
+.service .nums strong { display: block; direction: ltr; text-align: right; color: var(--tan); font-size: clamp(2.6rem, 2rem + 2.4vw, 3.6rem); line-height: 1.1; font-weight: 800; }
+.say { font-size: clamp(1.2rem, 1.1rem + 0.5vw, 1.5rem); font-weight: 500; line-height: 1.5; max-width: 40rem; margin: 1rem 0 0; }
+.lic { margin-top: 2.5rem; padding: 1.1rem 1.25rem; border-radius: 14px; background: #fff; border: 1px solid var(--hair); }
+@media (max-width: 760px) { .intro, .cards--even { grid-template-columns: 1fr; } .nums { grid-template-columns: 1fr 1fr; } }
