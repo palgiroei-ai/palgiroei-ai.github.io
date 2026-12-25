@@ -1,0 +1,279 @@
+"""Builds the service pages (HE), the English page, sitemap.xml and robots.txt, and refreshes the JSON-LD in index.html.
+Run: python3 tools/build-pages.py   (from the repo root). Edit the texts here, not the generated files.
+Facts only: everything here already appears on the site or was approved by Roei. No prices, no promises of results."""
+import datetime, html, json, os, re
+
+SITE = "https://palgitraining.com"
+TODAY = datetime.date.today().isoformat()
+WA = "https://wa.me/972507721477"
+SAME_AS = [
+    "https://www.instagram.com/palgi.roei/",
+    "https://www.facebook.com/palgiroei/",
+    "https://climbingcoaches.com/listing/roei-palgi-palgitraining/",
+]
+
+PERSON = {
+    "@type": "Person", "@id": SITE + "/#roei",
+    "name": "רועי פלגי", "alternateName": "Roei Palgi",
+    "url": SITE + "/", "image": SITE + "/assets/about.webp",
+    "jobTitle": ["מאמן טיפוס תחרותי", "פיזיותרפיסט"],
+    "description": "מאמן טיפוס תחרותי, פיזיותרפיסט והמאמן הראשי באקדמיית הטיפוס של וינגייט.",
+    "knowsAbout": ["טיפוס ספורטיבי", "בולדרינג", "אימון טיפוס תחרותי", "טכניקת טיפוס", "אימון כוח למטפסים", "פיזיותרפיה למטפסים"],
+    "knowsLanguage": ["he", "en"],
+    "hasCredential": {"@type": "EducationalOccupationalCredential", "credentialCategory": "license",
+                      "name": "רישיון פיזיותרפיסט, משרד הבריאות", "identifier": "10-169471"},
+    "worksFor": {"@id": SITE + "/#business"}, "sameAs": SAME_AS,
+}
+
+PAGES = {}
+PAGES["climbing-coach"] = dict(
+    nav="אימון תחרותי", img="svc-comp.webp", w=1000, h=666, alt="רועי ומטפס בוחנים ניסיון בטלפון במתחם תחרות בינלאומית", credit="",
+    title="מאמן טיפוס תחרותי: ליווי אישי לתחרויות | רועי פלגי",
+    desc="מאמן טיפוס תחרותי עם יותר מ-10 שנות ניסיון. תכנון עונה, תוכנית אימון אישית וליווי בתחרויות בולדר והובלה בארץ ובחו״ל, לספורטאיות ולספורטאים.",
+    h1="מאמן טיפוס תחרותי",
+    lead="ליווי צמוד שמחבר תכנון עונה, אימונים יומיומיים והכנה מדויקת לתחרויות.",
+    body="""
+<p>אני רועי פלגי, מאמן טיפוס תחרותי, פיזיותרפיסט והמאמן הראשי באקדמיית הטיפוס של וינגייט. אני מאמן ספורטאיות וספורטאים תחרותיים, בהם חברי וחברות נבחרת ישראל, ומלווה אותם באימונים ובתחרויות בארץ ובעולם.</p>
+<h2>מה כולל אימון טיפוס תחרותי</h2>
+<ul>
+  <li><strong>תכנון עונה:</strong> התוכנית נבנית לאחור מתחרויות היעד, עם תקופות של עומס, חידוד והתאוששות.</li>
+  <li><strong>תוכנית אישית:</strong> אימוני קיר, כוח ואצבעות לפי הרמה, הלו״ז והגוף של כל ספורטאי.</li>
+  <li><strong>ליווי בתחרויות:</strong> טקטיקה, ניהול ניסיונות וראש שקט ברגע האמת, בארץ ובחו״ל.</li>
+  <li><strong>מעטפת:</strong> קשר פתוח עם ההורים, וליווי תזונתי ופסיכולוגי.</li>
+</ul>
+<h2>הניסיון שלי</h2>
+<ul>
+  <li>יותר מ-10 שנות אימון תחרותי, עם מעל 70 ספורטאיות וספורטאי הישג.</li>
+  <li>יותר מ-40 משלחות בינלאומיות בהובלתי כמאמן ראשי.</li>
+  <li>יותר מ-60 פודיומים ארציים ויותר מ-25 גמרים בינלאומיים של ספורטאים שאימנתי.</li>
+</ul>""",
+    faq=[("למי מתאים אימון טיפוס תחרותי?", "לספורטאיות ולספורטאים שמתחרים או רוצים להתחיל להתחרות, מנוער ועד בוגרים. בשיחת ההיכרות מגדירים מטרות ומעריכים את נקודת הפתיחה."),
+         ("באילו מקצועות טיפוס מתמקד האימון?", "האימון נבנה סביב תחרויות היעד של כל ספורטאי, בעיקר בולדר והובלה."),
+         ("האם ספורטאים מתחת לגיל 18 יכולים להתאמן?", "כן, בהסכמת הורה או אפוטרופוס. אני שומר על קשר פתוח עם ההורים לאורך הדרך.")])
+
+PAGES["online-coaching"] = dict(
+    nav="אימון מרחוק", img="svc-remote.webp", w=1000, h=1000, alt="רועי מצלם בטלפון על חצובה בתחרות", credit="",
+    title="תוכנית אימון טיפוס אישית וליווי אונליין | רועי פלגי",
+    desc="תוכנית אימון טיפוס אישית עם ליווי אונליין של מאמן טיפוס ופיזיותרפיסט: אפליקציה עם התוכנית והמעקב, ניתוח וידאו וזמינות לשאלות בוואטסאפ.",
+    h1="תוכנית אימון טיפוס וליווי אונליין",
+    lead="תוכנית אישית סביב המטרות, הרמה והזמן שלכם, עם קשר רציף. תהליך מובנה, לא קובץ במייל.",
+    body="""
+<p>אימון מרחוק מתאים למטפסות ולמטפסים שרוצים להתקדם עם תוכנית מסודרת, בכל מקום בארץ ובכל קיר. אני בונה את התוכנית, עוקב אחרי הביצוע ומתאים אותה תוך כדי תנועה.</p>
+<h2>מה מקבלים</h2>
+<ul>
+  <li><strong>תוכנית אימון אישית:</strong> טיפוס, כוח, אצבעות ומוביליטי, לפי המטרות והזמן שיש לכם.</li>
+  <li><strong>אפליקציה אישית:</strong> התוכנית, התיעוד והמעקב במקום אחד.</li>
+  <li><strong>ניתוח וידאו:</strong> שולחים סרטון של ניסיון או תרגיל ומקבלים פידבק.</li>
+  <li><strong>זמינות לשאלות</strong> בוואטסאפ לאורך הדרך.</li>
+  <li><strong>עין של פיזיותרפיסט:</strong> אם מופיע כאב או עומס, מתאימים את התוכנית.</li>
+</ul>
+<h2>איך זה עובד</h2>
+<ol>
+  <li>שיחת היכרות: מטרות, ניסיון, ציוד וזמן פנוי.</li>
+  <li>בניית תוכנית אישית.</li>
+  <li>אימונים ותיעוד באפליקציה, עם פידבק והתאמות שוטפים.</li>
+</ol>""",
+    faq=[("האם צריך להיות מטפסים מתקדמים?", "לא. התוכנית נבנית לפי הרמה והניסיון שלכם."),
+         ("מה ההבדל בין ליווי אונליין לתוכנית מוכנה?", "תוכנית מוכנה זהה לכולם. בליווי אישי התוכנית נבנית סביבכם ומשתנה לפי הביצוע, העומס וההתקדמות."),
+         ("כמה פעמים בשבוע צריך להתאמן?", "אין מספר קבוע. התוכנית נבנית סביב הזמן שיש לכם בפועל.")])
+
+PAGES["climbing-technique"] = dict(
+    nav="שיעורי טכניקה", img="svc-tech.webp", w=1000, h=1778, alt="רועי מצביע על הקיר ומסביר למטפסת", credit="צילום: CROATIA CLIMBING CLUB",
+    title="אימון טיפוס אישי ושיעורי טכניקה בתל אביב ובנתניה | רועי פלגי",
+    desc="אימון טיפוס אישי אחד על אחד באזור תל אביב ונתניה: ניתוח תנועה ווידאו על הקיר, זיהוי הרגלים ובניית טכניקת טיפוס נכונה. לכל הרמות.",
+    h1="אימון טיפוס אישי ושיעורי טכניקה",
+    lead="שיעור אחד על אחד על הקיר: מפרקים את התנועה, מזהים הרגלים ובונים דפוסים נכונים.",
+    body="""
+<p>הרבה מטפסים מתחזקים ועדיין נשארים באותה דרגה, כי הטכניקה לא מתקדמת יחד עם הכוח. בשיעור אישי מסתכלים על איך שאתם זזים, מוצאים מה עוצר אתכם ועובדים בדיוק על זה.</p>
+<h2>על מה עובדים</h2>
+<ul>
+  <li>עבודת רגליים, מיקום גוף והעברת משקל.</li>
+  <li>קריאת מסלולים ובעיות בולדר ותכנון התנועה.</li>
+  <li>תנועות דינמיות, תזמון ודיוק.</li>
+  <li>ניתוח וידאו תוך כדי השיעור, כדי לראות את ההבדל במקום.</li>
+</ul>
+<h2>איפה</h2>
+<p>השיעורים מתקיימים בקירות טיפוס באזור תל אביב ונתניה. את המקום והזמן מתאמים מראש.</p>""",
+    faq=[("האם השיעור מתאים למתחילים?", "כן. שיעור טכניקה מתאים לכל הרמות, ומתחילים מרוויחים מבניית הרגלים נכונים כבר בהתחלה."),
+         ("כמה שיעורים צריך?", "זה תלוי במטרה. אפשר לקבוע שיעור ממוקד אחד, ואפשר לשלב שיעורים עם תוכנית אימון אישית."),
+         ("אפשר לשלב עם ליווי אונליין?", "כן. שיעור על הקיר ותוכנית מרחוק משלימים זה את זה.")])
+
+PAGES["climbing-physiotherapy"] = dict(
+    nav="פיזיותרפיה", img="svc-physio-2.webp", w=1020, h=1274, alt="רועי מטפל ברגל של ספורטאי ששוכב על ספסל בתחרות", credit="צילום: גלעד טל",
+    title="פיזיותרפיה למטפסים ושיקום פציעות טיפוס | רועי פלגי",
+    desc="פיזיותרפיה למטפסים: אבחון, טיפול ושיקום של פציעות טיפוס וספורט, וחזרה מדורגת לקיר. פיזיותרפיסט מוסמך שמטפס ומאמן בעצמו.",
+    h1="פיזיותרפיה למטפסים",
+    lead="אבחון וטיפול בפציעות טיפוס וספורט, מפיזיותרפיסט שמטפס ומאמן בעצמו.",
+    body="""
+<p>פציעות נפוצות בטיפוס הן באצבעות, במרפק ובכתף. כדי לשקם אותן צריך להבין גם את הרקמה וגם את הספורט: איזו אחיזה מעמיסה, מה אפשר להמשיך לעשות ומתי חוזרים לקיר.</p>
+<h2>מה כולל התהליך</h2>
+<ul>
+  <li><strong>אבחון:</strong> בדיקה, היסטוריית הפציעה ועומסי האימון.</li>
+  <li><strong>תוכנית שיקום מדורגת</strong> עם יעדים ברורים לכל שלב.</li>
+  <li><strong>חזרה מדורגת לטיפוס:</strong> העלאת עומס מבוקרת עד לחזרה לאימון.</li>
+  <li><strong>חיבור לאימון:</strong> התאמת תוכנית האימון לתקופת השיקום.</li>
+</ul>
+<p>פיזיותרפיסט מוסמך, רישיון משרד הבריאות מס׳ 10-169471.</p>
+<p class="note">המידע בעמוד כללי ואינו ייעוץ רפואי או תחליף לבדיקה אישית. בפציעה חריפה, כאב חזק או נפיחות משמעותית, פנו לבדיקה רפואית.</p>""",
+    faq=[("האם חייבים להפסיק לטפס בזמן פציעה?", "לא תמיד. זה תלוי בסוג הפציעה ובחומרתה, ולכן מתחילים בבדיקה אישית ורק אז מחליטים מה ממשיכים ומה עוצרים."),
+         ("האם הטיפול מיועד רק למטפסים?", "לא. אני מטפל בפציעות טיפוס ובפציעות ספורט."),
+         ("איך קובעים?", "כותבים לי בוואטסאפ, מתארים בקצרה את הבעיה ומתאמים.")])
+
+EN = dict(
+    title="Roei Palgi | Climbing Coach & Physiotherapist in Israel",
+    desc="Roei Palgi is a competition climbing coach and physiotherapist in Israel, head coach of the Wingate Climbing Academy. Competition, online and technique coaching, and physio for climbers.",
+    h1="Climbing coach and physiotherapist in Israel",
+    lead="Professional coaching for climbers, from the first session to international competitions.",
+    body="""
+<p>I'm Roei Palgi, a competition climbing coach, physiotherapist and head coach of the Wingate Climbing Academy. I coach competitive climbers, including members of the Israeli national team, and support them in training, planning and competitions in Israel and abroad.</p>
+<h2>Ways to work together</h2>
+<ul>
+  <li><strong>Competition coaching:</strong> season planning, daily training and on-site support at competitions.</li>
+  <li><strong>Online climbing coaching:</strong> a personal training plan in an app, video feedback and ongoing contact.</li>
+  <li><strong>Technique lessons:</strong> one-on-one sessions on the wall with video analysis, in the Tel Aviv and Netanya area.</li>
+  <li><strong>Physiotherapy for climbers:</strong> assessment, rehab and a gradual return to climbing. Licensed by the Israeli Ministry of Health, no. 10-169471.</li>
+</ul>
+<h2>Experience</h2>
+<ul>
+  <li>10+ years of competition coaching, with more than 70 competitive athletes.</li>
+  <li>40+ international delegations led as head coach.</li>
+  <li>60+ national podiums and 25+ international finals.</li>
+</ul>""")
+
+esc = lambda s: html.escape(s, quote=True)
+def ld(graph):
+    return '<script type="application/ld+json">\n' + json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=1) + "\n</script>"
+
+BUSINESS = {
+    "@type": "ProfessionalService", "@id": SITE + "/#business",
+    "name": "PalgiTraining", "alternateName": ["PalgiTraining - אימון טיפוס", "רועי פלגי"],
+    "description": "אימון טיפוס תחרותי, ליווי אונליין, שיעורי טכניקה ופיזיותרפיה למטפסים.",
+    "url": SITE + "/", "logo": SITE + "/assets/favicon-palgi.png", "image": SITE + "/assets/og.png",
+    "telephone": "+972-50-772-1477", "email": "palgitraining@gmail.com",
+    "address": {"@type": "PostalAddress", "addressLocality": "תל אביב", "addressCountry": "IL"},
+    "areaServed": [{"@type": "City", "name": "תל אביב"}, {"@type": "City", "name": "נתניה"}, {"@type": "Country", "name": "ישראל"}],
+    "founder": {"@id": SITE + "/#roei"}, "sameAs": SAME_AS,
+    "hasOfferCatalog": {"@type": "OfferCatalog", "name": "שירותים", "itemListElement": [
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": p["h1"], "url": f"{SITE}/{s}/"}} for s, p in PAGES.items()]},
+}
+WEBSITE = {"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/", "name": "PalgiTraining", "alternateName": "רועי פלגי",
+           "inLanguage": "he", "publisher": {"@id": SITE + "/#business"}}
+
+HEAD = """<!doctype html>
+<html lang="{lang}" dir="{dir}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{url}">{alt}
+<meta name="theme-color" content="#f5f1ea">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{url}">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:image" content="https://palgitraining.com/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon-palgi.png">
+<link rel="stylesheet" href="/fonts.css?v=1">
+<link rel="stylesheet" href="/legal.css?v=2">
+{ld}
+</head>
+<body class="service">
+"""
+HREFLANG = ''.join(f'\n<link rel="alternate" hreflang="{l}" href="{SITE}{u}">' for l, u in (("he", "/"), ("en", "/en/"), ("x-default", "/")))
+
+def write(path, text):
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    open(path, "w").write(text); print("wrote", path)
+
+for slug, p in PAGES.items():
+    url = f"{SITE}/{slug}/"
+    graph = [
+        {"@type": "Service", "@id": url + "#service", "name": p["h1"], "description": p["desc"], "url": url, "image": f"{SITE}/assets/{p['img']}",
+         "provider": {"@id": SITE + "/#business"}, "areaServed": BUSINESS["areaServed"]},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "PalgiTraining", "item": SITE + "/"},
+            {"@type": "ListItem", "position": 2, "name": p["nav"], "item": url}]},
+        {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in p["faq"]]},
+        {k: v for k, v in BUSINESS.items() if k != "hasOfferCatalog"}, PERSON]
+    others = "\n".join(f'    <li><a href="/{s}/">{o["h1"]}</a></li>' for s, o in PAGES.items() if s != slug)
+    credit = f'<figcaption>{p["credit"]}</figcaption>' if p["credit"] else ""
+    faq = "\n".join(f"<h3>{q}</h3>\n<p>{a}</p>" for q, a in p["faq"])
+    write(f"{slug}/index.html", HEAD.format(lang="he", dir="rtl", title=esc(p["title"]), desc=esc(p["desc"]), url=url, alt="", ld=ld(graph)) + f"""<a class="skip" href="#main">דלגו לתוכן הראשי</a>
+<header><div class="wrap">
+  <a href="/"><img src="/assets/logo-palgitraining.svg" width="932" height="301" alt="PalgiTraining, לדף הבית"></a>
+  <a class="home" href="/">לדף הבית</a>
+</div></header>
+<main id="main"><div class="wrap">
+<h1>{p["h1"]}</h1>
+<p class="lead">{p["lead"]}</p>
+<p><a class="cta" href="{WA}">דברו איתי בוואטסאפ</a></p>
+<figure><img src="/assets/{p["img"]}" width="{p["w"]}" height="{p["h"]}" alt="{p["alt"]}">{credit}</figure>
+{p["body"].strip()}
+<h2>שאלות נפוצות</h2>
+{faq}
+<div class="box">
+  <p><strong>מתחילים בשיחת היכרות.</strong> כתבו לי ונחשוב יחד מה מתאים לכם.</p>
+  <p><a href="{WA}">וואטסאפ</a> · <a href="tel:+972507721477" dir="ltr">050-7721477</a> · <a href="mailto:palgitraining@gmail.com">palgitraining@gmail.com</a></p>
+</div>
+<nav aria-label="שירותים נוספים">
+  <h2>עוד דרכים לעבוד יחד</h2>
+  <ul>
+{others}
+  </ul>
+</nav>
+</div></main>
+<footer>
+  <p>© רועי פלגי · PalgiTraining · עוסק מורשה 204483234 · תל אביב</p>
+  <nav aria-label="מידע ומסמכים">
+    <a href="/accessibility.html">הצהרת נגישות</a>
+    <a href="/privacy.html">מדיניות פרטיות</a>
+    <a href="/terms.html">תנאי שימוש ושירות</a>
+  </nav>
+</footer>
+</body>
+</html>
+""")
+
+url = SITE + "/en/"
+write("en/index.html", HEAD.format(lang="en", dir="ltr", title=esc(EN["title"]), desc=esc(EN["desc"]), url=url, alt=HREFLANG,
+      ld=ld([{k: v for k, v in BUSINESS.items() if k != "hasOfferCatalog"}, PERSON])) + f"""<a class="skip" href="#main">Skip to main content</a>
+<header><div class="wrap">
+  <a href="/en/"><img src="/assets/logo-palgitraining.svg" width="932" height="301" alt="PalgiTraining"></a>
+  <a class="home" href="/" lang="he" dir="rtl">עברית</a>
+</div></header>
+<main id="main"><div class="wrap">
+<h1>{EN["h1"]}</h1>
+<p class="lead">{EN["lead"]}</p>
+<p><a class="cta" href="{WA}">Message me on WhatsApp</a></p>
+<figure><img src="/assets/svc-comp.webp" width="1000" height="666" alt="Roei and a climber reviewing an attempt on a phone at an international competition"></figure>
+{EN["body"].strip()}
+<div class="box">
+  <p><strong>Start with an intro call.</strong> Write to me and we'll work out what fits you.</p>
+  <p><a href="{WA}">WhatsApp</a> · <a href="tel:+972507721477">+972-50-772-1477</a> · <a href="mailto:palgitraining@gmail.com">palgitraining@gmail.com</a> · <a href="https://www.instagram.com/palgi.roei/">Instagram</a></p>
+</div>
+</div></main>
+<footer>
+  <p>© Roei Palgi · PalgiTraining · Tel Aviv, Israel</p>
+  <nav aria-label="Legal">
+    <a href="/accessibility.html" hreflang="he">Accessibility (Hebrew)</a>
+    <a href="/privacy.html" hreflang="he">Privacy (Hebrew)</a>
+    <a href="/terms.html" hreflang="he">Terms (Hebrew)</a>
+  </nav>
+</footer>
+</body>
+</html>
+""")
+
+# home page: the block between the markers is regenerated
+home = open("index.html").read()
+block = "<!-- seo:start (tools/build-pages.py) -->\n" + f'<link rel="canonical" href="{SITE}/">' + HREFLANG + "\n" + ld([WEBSITE, BUSINESS, PERSON]) + "\n<!-- seo:end -->"
+new, n = re.subn(r"<!-- seo:start.*?<!-- seo:end -->", lambda m: block, home, flags=re.S)
+assert n == 1, "seo markers missing in index.html"
+write("index.html", new)
+
+urls = ["/"] + [f"/{s}/" for s in PAGES] + ["/en/", "/accessibility.html", "/privacy.html", "/terms.html"]
+write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+      "".join(f"  <url><loc>{SITE}{u}</loc>" + (f"<lastmod>{TODAY}</lastmod>" if not u.endswith(".html") else "") + "</url>\n" for u in urls) + "</urlset>\n")
+write("robots.txt", f"# Open to all crawlers, including search and AI assistants.\nUser-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")

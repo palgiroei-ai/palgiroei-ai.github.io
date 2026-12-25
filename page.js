@@ -85,7 +85,7 @@
     var dots = nav.querySelectorAll('i'), hint = nav.querySelector('.svc__hint');
     // An endless loop: a full set of copies on each side, so the last card already peeks in beside the first.
     var n = cards.length;
-    var cloneOf = function (c) { var k = c.cloneNode(true); k.setAttribute('aria-hidden', 'true'); return k; };
+    var cloneOf = function (c) { var k = c.cloneNode(true); k.setAttribute('aria-hidden', 'true'); k.querySelectorAll('a').forEach(function (a) { a.tabIndex = -1; }); return k; };
     cards.map(cloneOf).forEach(function (k) { rail.insertBefore(k, cards[0]); });
     cards.map(cloneOf).forEach(function (k) { rail.appendChild(k); });
     var all = [].slice.call(rail.querySelectorAll('.svc__item'));

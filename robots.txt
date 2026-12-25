@@ -1,0 +1,5 @@
+# Open to all crawlers, including search and AI assistants.
+User-agent: *
+Allow: /
+
+Sitemap: https://palgitraining.com/sitemap.xml

@@ -153,9 +153,10 @@ TEMPLATE = """<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} · PalgiTraining</title>
 <meta name="description" content="{desc}">
+<link rel="canonical" href="https://palgitraining.com/{name}.html">
 <link rel="icon" href="assets/favicon-palgi.png">
 <link rel="stylesheet" href="fonts.css?v=1">
-<link rel="stylesheet" href="legal.css?v=1">
+<link rel="stylesheet" href="legal.css?v=2">
 </head>
 <body>
 <a class="skip" href="#main">דלגו לתוכן הראשי</a>
@@ -180,7 +181,7 @@ TEMPLATE = """<!doctype html>
 </html>
 """
 for name, (title, desc, body) in PAGES.items():
-    html = TEMPLATE.format(title=title, desc=desc, updated=UPDATED, body=body.strip())
+    html = TEMPLATE.format(name=name, title=title, desc=desc, updated=UPDATED, body=body.strip())
     # mark the current page in the footer
     html = html.replace(f'<a href="{name}.html">', f'<a href="{name}.html" aria-current="page">')
     open(f"{name}.html", "w").write(html)
