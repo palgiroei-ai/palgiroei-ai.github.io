@@ -1,6 +1,7 @@
 """Builds the service pages (HE), the English page, sitemap.xml and robots.txt, and refreshes the JSON-LD in index.html.
 Run: python3 tools/build-pages.py   (from the repo root). Edit the texts here, not the generated files.
 Facts only: everything here already appears on the site or was approved by Roei. No prices, no promises of results."""
+import menu
 import datetime, html, json, os, re, sys
 import urllib.parse
 sys.path.insert(0, os.path.dirname(__file__))
@@ -252,8 +253,8 @@ HEAD = """<!doctype html>
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/favicon-palgi.png">
 <link rel="stylesheet" href="/fonts.css?v=1">
-<link rel="stylesheet" href="/legal.css?v=9">
-{ld}
+<link rel="stylesheet" href="/legal.css?v=10">
+{menu}{ld}
 </head>
 <body class="service">
 """
@@ -280,11 +281,12 @@ for slug, p in PAGES.items():
     # photo_in_body: the page places its photo itself
     photo = "" if p.get("photo_in_body") else f'<figure><img src="/assets/{p["img"]}" width="{p["w"]}" height="{p["h"]}" alt="{p["alt"]}">{credit}</figure>'
     faq = "\n".join(f"<div><h3>{q}</h3>\n<p>{a}</p></div>" for q, a in p["faq"])
-    write(f"{slug}/index.html", HEAD.format(lang="he", dir="rtl", title=esc(p["title"]), desc=esc(p["desc"]), url=url, alt="", ld=ld(graph)) + f"""<a class="skip" href="#main">דלגו לתוכן הראשי</a>
+    write(f"{slug}/index.html", HEAD.format(menu=menu.HEAD + "\n", lang="he", dir="rtl", title=esc(p["title"]), desc=esc(p["desc"]), url=url, alt="", ld=ld(graph)) + f"""<a class="skip" href="#main">דלגו לתוכן הראשי</a>
 <header><div class="wrap">
   <a href="/"><img src="/assets/logo-palgitraining.svg" width="932" height="301" alt="PalgiTraining, לדף הבית"></a>
-  <div class="top"><a class="home" href="/">לדף הבית</a><a class="cta cta--sm" href="{WA}">דברו איתי</a></div>
+  <div class="top"><a class="cta cta--sm" href="{WA}">דברו איתי</a>{menu.BUTTON}</div>
 </div></header>
+{menu.DIALOG}
 <main id="main"><div class="wrap">
 <div class="intro{"" if photo else " intro--solo"}"><div>
 <h1>{p["h1"]}</h1>
@@ -334,8 +336,9 @@ FOOT = """<footer>
 TOP = f"""<a class="skip" href="#main">דלגו לתוכן הראשי</a>
 <header><div class="wrap">
   <a href="/"><img src="/assets/logo-palgitraining.svg" width="932" height="301" alt="PalgiTraining, לדף הבית"></a>
-  <div class="top"><a class="home" href="/articles/">מאמרים</a><a class="cta cta--sm" href="{WA}">דברו איתי</a></div>
+  <div class="top"><a class="cta cta--sm" href="{WA}">דברו איתי</a>{menu.BUTTON}</div>
 </div></header>
+{menu.DIALOG}
 <main id="main" class="art"><div class="wrap">
 """
 BIZ_SHORT = {k: v for k, v in BUSINESS.items() if k != "hasOfferCatalog"}
@@ -351,7 +354,7 @@ for slug, a in ARTICLES.items():
     svc = PAGES[a["service"]]
     # The message names the article, so Roei can see which one brought the enquiry.
     wa = WA.split("?")[0] + "?text=" + urllib.parse.quote(f'היי רועי, קראתי את המאמר "{a["h1"]}" ורציתי לשאול')
-    write(f"articles/{slug}/index.html", HEAD.format(lang="he", dir="rtl", title=esc(a["title"]), desc=esc(a["desc"]), url=url, alt="", ld=ld(graph)) + TOP + f"""<h1>{a["h1"]}</h1>
+    write(f"articles/{slug}/index.html", HEAD.format(menu=menu.HEAD + "\n", lang="he", dir="rtl", title=esc(a["title"]), desc=esc(a["desc"]), url=url, alt="", ld=ld(graph)) + TOP + f"""<h1>{a["h1"]}</h1>
 <p class="lead">{a["lead"]}</p>
 <p class="note">מאת <a href="/">רועי פלגי</a>, מאמן טיפוס תחרותי ופיזיותרפיסט</p>
 {a["body"].strip()}
@@ -373,15 +376,15 @@ for slug, a in ARTICLES.items():
 """ + FOOT)
 url = SITE + "/articles/"
 items = '<ul class="rows">\n' + "\n".join(f'<li><a href="/articles/{s}/"><h2>{a["h1"]}</h2><span>{a["lead"]}</span></a></li>' for s, a in ARTICLES.items()) + "\n</ul>"
-write("articles/index.html", HEAD.format(lang="he", dir="rtl", title="מאמרים על אימון טיפוס, פציעות ותחרויות | רועי פלגי",
-      desc="מאמרים מאת רועי פלגי, מאמן טיפוס ופיזיותרפיסט: אימון אצבעות, פציעות טיפוס, הכנה לתחרויות ועוד.", url=url, alt="", ld=ld([BIZ_SHORT, PERSON])) + TOP.replace('href="/articles/">מאמרים', 'href="/">לדף הבית') + f"""<h1>מאמרים</h1>
+write("articles/index.html", HEAD.format(menu=menu.HEAD + "\n", lang="he", dir="rtl", title="מאמרים על אימון טיפוס, פציעות ותחרויות | רועי פלגי",
+      desc="מאמרים מאת רועי פלגי, מאמן טיפוס ופיזיותרפיסט: אימון אצבעות, פציעות טיפוס, הכנה לתחרויות ועוד.", url=url, alt="", ld=ld([BIZ_SHORT, PERSON])) + TOP + f"""<h1>מאמרים</h1>
 <p class="lead">אימון, פציעות ותחרויות, בגובה העיניים.</p>
 {items}
 </div></main>
 """ + FOOT)
 
 url = SITE + "/en/"
-write("en/index.html", HEAD.format(lang="en", dir="ltr", title=esc(EN["title"]), desc=esc(EN["desc"]), url=url, alt=HREFLANG,
+write("en/index.html", HEAD.format(menu="", lang="en", dir="ltr", title=esc(EN["title"]), desc=esc(EN["desc"]), url=url, alt=HREFLANG,
       ld=ld([{k: v for k, v in BUSINESS.items() if k != "hasOfferCatalog"}, PERSON])) + f"""<a class="skip" href="#main">Skip to main content</a>
 <header><div class="wrap">
   <a href="/en/"><img src="/assets/logo-palgitraining.svg" width="932" height="301" alt="PalgiTraining"></a>
@@ -416,6 +419,8 @@ home = open("index.html").read()
 block = "<!-- seo:start (tools/build-pages.py) -->\n" + f'<link rel="canonical" href="{SITE}/">' + HREFLANG + "\n" + ld([WEBSITE, BUSINESS, PERSON]) + "\n<!-- seo:end -->"
 new, n = re.subn(r"<!-- seo:start.*?<!-- seo:end -->", lambda m: block, home, flags=re.S)
 assert n == 1, "seo markers missing in index.html"
+new, n = re.subn(r"<!-- menu:start.*?<!-- menu:end -->", lambda m: "<!-- menu:start (tools/menu.py) -->\n" + menu.DIALOG + "\n<!-- menu:end -->", new, flags=re.S)
+assert n == 1, "menu markers missing in index.html"
 rows = "\n".join(f'''      <li><a class="read__row" href="/articles/{s}/">
         <span class="read__topic">{topic}</span>
         <span class="read__main"><strong>{ARTICLES[s]["h1"]}</strong><span>{line}</span></span>

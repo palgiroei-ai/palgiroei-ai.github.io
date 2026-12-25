@@ -15,7 +15,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/favicon-palgi.png">
 <link rel="stylesheet" href="/fonts.css?v=1">
-<link rel="stylesheet" href="/legal.css?v=9">
+<link rel="stylesheet" href="/legal.css?v=10">
+<link rel="stylesheet" href="/menu.css?v=1">
+<script src="/menu.js?v=1" defer></script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -154,8 +156,28 @@
 <a class="skip" href="#main">דלגו לתוכן הראשי</a>
 <header><div class="wrap">
   <a href="/"><img src="/assets/logo-palgitraining.svg" width="932" height="301" alt="PalgiTraining, לדף הבית"></a>
-  <div class="top"><a class="home" href="/articles/">מאמרים</a><a class="cta cta--sm" href="https://wa.me/972507721477">דברו איתי</a></div>
+  <div class="top"><a class="cta cta--sm" href="https://wa.me/972507721477">דברו איתי</a><button class="menu-btn" type="button" aria-haspopup="dialog" aria-controls="site-menu" aria-label="תפריט"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
 </div></header>
+<dialog class="menu" id="site-menu" aria-label="תפריט האתר">
+  <div class="menu__in">
+    <button class="menu__close" type="button" aria-label="סגירת התפריט"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <nav aria-label="עמודי האתר"><ul class="menu__main">
+      <li><a href="/">דף הבית</a></li>
+      <li><a href="/online-coaching/">אימון מרחוק</a></li>
+      <li><a href="/climbing-coach/">אימון תחרותי</a></li>
+      <li><a href="/climbing-technique/">שיעורי טכניקה</a></li>
+      <li><a href="/climbing-physiotherapy/">פיזיותרפיה</a></li>
+      <li><a href="/articles/">מאמרים</a></li>
+    </ul></nav>
+    <nav class="menu__sub" aria-label="כניסה לספורטאים">
+      <p>כניסה לספורטאים</p>
+      <a href="https://app.palgitraining.com">PalgiTraining</a>
+      <a href="/Climbing-Academy/">האקדמיה</a>
+    </nav>
+    <a class="menu__wa" href="https://wa.me/972507721477">כתבו לי בוואטסאפ</a>
+    <a class="menu__en" href="/en/" lang="en" dir="ltr">English</a>
+  </div>
+</dialog>
 <main id="main" class="art"><div class="wrap">
 <h1>כאב באצבע אצל נוער מטפס: מדריך להורים</h1>
 <p class="lead">אצל מתבגרים, כאב בגב האצבע יכול להגיע מלוחית הגדילה. כשמזהים אותו מוקדם ומורידים עומס, רובם חוזרים לטפס.</p>

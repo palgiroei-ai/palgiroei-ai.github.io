@@ -1,5 +1,7 @@
 """Builds accessibility.html, privacy.html, terms.html from the bodies below (shared header/footer).
 Run: python3 tools/build-legal.py   (from the repo root). Edit the texts here, not the generated files."""
+import menu
+
 UPDATED = "11 בנובמבר 2026"
 PAGES = {}
 
@@ -156,14 +158,16 @@ TEMPLATE = """<!doctype html>
 <link rel="canonical" href="https://palgitraining.com/{name}.html">
 <link rel="icon" href="assets/favicon-palgi.png">
 <link rel="stylesheet" href="fonts.css?v=1">
-<link rel="stylesheet" href="legal.css?v=2">
+<link rel="stylesheet" href="legal.css?v=10">
+{menu_head}
 </head>
 <body>
 <a class="skip" href="#main">דלגו לתוכן הראשי</a>
 <header><div class="wrap">
   <a href="/"><img src="assets/logo-palgitraining.svg" width="932" height="301" alt="PalgiTraining, לדף הבית"></a>
-  <a class="home" href="/">לדף הבית</a>
+  {menu_button}
 </div></header>
+{menu_dialog}
 <main id="main"><div class="wrap">
 <h1>{title}</h1>
 <p class="updated">עודכן לאחרונה: {updated}</p>
@@ -181,7 +185,7 @@ TEMPLATE = """<!doctype html>
 </html>
 """
 for name, (title, desc, body) in PAGES.items():
-    html = TEMPLATE.format(name=name, title=title, desc=desc, updated=UPDATED, body=body.strip())
+    html = TEMPLATE.format(menu_head=menu.HEAD, menu_button=menu.BUTTON, menu_dialog=menu.DIALOG, name=name, title=title, desc=desc, updated=UPDATED, body=body.strip())
     # mark the current page in the footer
     html = html.replace(f'<a href="{name}.html">', f'<a href="{name}.html" aria-current="page">')
     open(f"{name}.html", "w").write(html)
