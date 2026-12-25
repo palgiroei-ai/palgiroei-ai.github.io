@@ -518,6 +518,14 @@ body { line-height: 1.7; letter-spacing: 0; }
   .route__steps li { --on: 1; --fill: 1; }
 }
 
+/* ---------------------------------------------------------------- voices -- */
+.voices figure { margin: 0; padding: var(--sc-5) 0; border-bottom: 1px solid var(--sc-hairline); }
+.voices blockquote { margin: 0; font-size: var(--sc-t-lg); font-weight: 500; line-height: 1.5; text-wrap: pretty; }
+.voices figcaption { margin-top: var(--sc-2); color: var(--sc-ink-soft); font-size: var(--sc-t-sm); }
+.voices .voices__big { padding: var(--sc-6) var(--sc-5); border: 0; border-radius: 14px; background: var(--sc-ink); color: var(--sc-canvas); }
+.voices .voices__big blockquote { font-size: var(--sc-t-xl); font-weight: 800; line-height: 1.35; }
+.voices .voices__big figcaption { color: #d9d2e9; }
+
 /* --------------------------------------------------------- a11y + legal -- */
 .sr-only {
   position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
