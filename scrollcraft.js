@@ -814,6 +814,7 @@
     }
 
     // ---- per-frame scroll read -------------------------------------------
+    var lastCanvas = null;
     function read() {
       y = scrollY || pageYOffset;
       var driftA = null, driftB = null, driftT = 0;
@@ -980,7 +981,10 @@
         if (D.act.raw >= 1) { driftA = D; driftB = D; driftT = 1; }
       }
       if (driftA) {
-        docEl.style.setProperty('--sc-canvas', mixColor(driftB.rgb, driftA.rgb, driftT));
+        // Local change: write only when the colour really changed. A custom property on <html>
+        // restyles the whole document, and Safari did that on every scrolled frame.
+        var canvasNow = mixColor(driftB.rgb, driftA.rgb, driftT);
+        if (canvasNow !== lastCanvas) { lastCanvas = canvasNow; docEl.style.setProperty('--sc-canvas', canvasNow); }
       }
 
       if (progressBar) {
@@ -1183,7 +1187,8 @@
     addEventListener('resize', function () {
       // Ignore URL-bar-only height changes on phones. Relaying out on those
       // makes the page jump under the reader's thumb for no reason.
-      if (innerWidth === lastW && isMobile()) { vh = innerHeight; return; }
+      // Local change: vh stays too, or every act's progress shifts while Safari's bar folds.
+      if (innerWidth === lastW && isMobile()) return;
       lastW = innerWidth;
       layout();
     }, { passive: true });

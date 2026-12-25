@@ -143,18 +143,14 @@ body { line-height: 1.7; letter-spacing: 0; }
 }
 .hero__wall {
   transform: scale(calc(1 + var(--p) * 0.05));
-  /* both side edges fade into the room: the camera drifts right as you scroll,
-     so the left edge comes into view and must never read as a cut */
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 16%, #000 62%, transparent 99%), linear-gradient(to top, transparent 0%, #000 18%);
-  -webkit-mask-composite: source-in;
-          mask-image: linear-gradient(to right, transparent 0%, #000 16%, #000 62%, transparent 99%), linear-gradient(to top, transparent 0%, #000 18%);
-          mask-composite: intersect;
-  filter: brightness(0.92) contrast(1.04);
+  /* tone and soft edges are baked into the images (hero-wall-m/-d, about-m/-d, hero-climber-s):
+     live masks and filters made phones repaint full-screen layers while scrolling */
+  will-change: transform;
 }
 .hero__scene--front { z-index: 3; }
 .hero__climber {
   transform: scale(calc(1 + var(--p) * 0.13)) rotate(calc(var(--p) * -4deg));
-  filter: drop-shadow(-1.2rem 1.6rem 1.4rem rgb(20 12 4 / 0.35));
+  will-change: transform;
 }
 .hero__scrim { display: none; }
 
@@ -165,10 +161,6 @@ body { line-height: 1.7; letter-spacing: 0; }
      with the same soft edges, so the coach replaces the climber in place */
   position: absolute; z-index: 2; margin: 0;
   left: 5vw; top: -6svh; height: 102svh; aspect-ratio: 960 / 1400;
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 14%, #000 70%, transparent 99%), linear-gradient(to top, transparent 0%, #000 18%);
-  -webkit-mask-composite: source-in;
-          mask-image: linear-gradient(to right, transparent 0%, #000 14%, #000 70%, transparent 99%), linear-gradient(to top, transparent 0%, #000 18%);
-          mask-composite: intersect;
   opacity: var(--k);
   transform: translate3d(0, calc((1 - var(--k)) * 5svh), 0);
 }
@@ -222,14 +214,11 @@ body { line-height: 1.7; letter-spacing: 0; }
      with its bars showing) needs h >= 190vw (200vw keeps a margin) or the photo ends in a hard line */
   .hero__scene { --h: max(100svh, 200vw); height: var(--h); left: 50%; top: 0; margin-left: calc(-1 * 0.6 * var(--h) * 925 / 1400);
     transform: translate3d(0, calc(var(--p) * -3svh), 0); }
-  .hero__wall { -webkit-mask-image: none; mask-image: none; }
-  /* keep each moving photo on its own layer: without this Safari repaints the
-     full-screen image (and the climber's shadow) at every new scale */
-  .hero__wall, .hero__climber, .hero__coach { will-change: transform; }
+  .hero__scene, .hero__coach { will-change: transform, opacity; }
   .hero__climber { transform: scale(calc(1 + var(--p) * 0.1)) rotate(calc(var(--p) * -3deg)); }
   .hero__floor { display: none; }
-  .hero__coach { --h: max(100svh, 153vw); left: 50%; top: 0; height: var(--h); margin-left: calc(-0.52 * var(--h) * 960 / 1400);
-    -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 22%); mask-image: linear-gradient(to top, transparent 0%, #000 22%); }
+  .hero__coach { --h: max(100svh, 153vw); left: 50%; top: 0; height: var(--h); margin-left: calc(-0.52 * var(--h) * 960 / 1400); }
+  .hero__motes { display: none; }
   .hero__next { left: var(--sc-gutter); right: var(--sc-gutter); width: auto; bottom: 6svh; }
   .hero__next-title { font-size: var(--sc-t-2xl); }
   .hero__scrim {
@@ -469,6 +458,13 @@ body { line-height: 1.7; letter-spacing: 0; }
   .read__row { grid-template-columns: minmax(0, 1fr); gap: var(--sc-1); }
 }
 
+/* ---------------------------------------------------------------- mark -- */
+.mark__stage { background: var(--sc-canvas); }
+.mark__canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* the ask rises into the empty ground under the finished logo */
+.mark + .close { position: relative; z-index: 1; margin-top: -24svh; padding-top: 0; min-height: 0; }
+.close__logo { display: none; }
+
 /* --------------------------------------------------------------- close -- */
 .close {
   padding: var(--sc-section) var(--sc-gutter) var(--sc-6);
@@ -509,6 +505,9 @@ body { line-height: 1.7; letter-spacing: 0; }
 
 /* ------------------------------------------------------- reduced motion -- */
 @media (prefers-reduced-motion: reduce) {
+  .mark { display: none; }
+  .mark + .close { margin-top: 0; padding-top: var(--sc-section); }
+  .close__logo { display: block; }
   .hero__scene, .hero__scene img, .hero__name-wrap, .hero__coach, .hero__next-title > span { transform: none !important; }
   .svc__stage { overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; }
   .svc__rail { position: static; transform: none; }

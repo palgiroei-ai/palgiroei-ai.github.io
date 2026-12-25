@@ -227,7 +227,10 @@
                    s: 0.5 + r() * 1.8, a: 0.18 + r() * 0.5, v: 4 + r() * 10, ph: r() * 6.3 });
     }
   }
+  var motesP = -1;
   function drawMotes(dt, p) {
+    if (!motesDrift && p === motesP) return;   // settled and not scrolling: nothing changed
+    motesP = p;
     var g = M.g; g.clearRect(0, 0, M.w, M.h);
     for (var i = 0; i < motes.length; i++) {
       var m = motes[i];
@@ -323,11 +326,45 @@
     g.globalAlpha = 1;
   }
 
+  // ------------------------------------------------- mark: the 3D logo --
+  // Pre-rendered frames of the approved logo film, scrubbed by the scroll with a
+  // little glide. Fetched a few screens ahead, never on the first view.
+  var mark = reduce ? null : act('mark'), K = null, kFrames = [], kCur = 0, kDrawn = -1, kDir = '';
+  function initMark() {
+    if (!mark) return;
+    var cv = document.querySelector('.mark__canvas'), d = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.round(cv.clientWidth * d); cv.height = Math.round(cv.clientHeight * d);
+    K = { g: cv.getContext('2d'), w: cv.width, h: cv.height }; kDrawn = -1;
+    var dir = cv.clientWidth > cv.clientHeight ? 'd' : 'm';
+    if (dir !== kDir) { kDir = dir; kFrames = []; }
+  }
+  function drawMark(dt) {
+    var y = window.scrollY, h = window.innerHeight;
+    if (y < mark.top - h * 3.5 || y > mark.top + mark.height + h) return;
+    if (!kFrames.length) for (var i = 0; i < 90; i++) {
+      var im = new Image(); im.decoding = 'async';
+      im.src = 'assets/logo3d/' + kDir + '/' + ('00' + i).slice(-3) + '.webp'; kFrames.push(im);
+    }
+    var goal = clamp01((mark.vp - 0.2) / 0.46) * 89;
+    kCur += (goal - kCur) * (1 - Math.exp(-dt * 14));
+    if (Math.abs(goal - kCur) < 0.05) kCur = goal;
+    var n = Math.round(kCur);
+    while (n > 0 && !(kFrames[n].complete && kFrames[n].naturalWidth)) n--;   // still loading: nearest earlier frame
+    var f = kFrames[n];
+    if (n === kDrawn || !f.complete || !f.naturalWidth) return;
+    var s = Math.max(K.w / f.naturalWidth, K.h / f.naturalHeight), fw = f.naturalWidth * s, fh = f.naturalHeight * s;
+    K.g.drawImage(f, (K.w - fw) / 2, (K.h - fh) / 2, fw, fh); kDrawn = n;
+  }
+
+  // Decode the coach photo before it is needed, so it never lands mid-scroll.
+  document.querySelectorAll('.hero img').forEach(function (img) { if (img.decode) img.decode().catch(function () {}); });
+
   // --------------------------------------------------------------- loop --
   var last = performance.now(), lastPeakP = -1;
   function frame(now) {
     var dt = Math.min((now - last) / 1000, 0.05); last = now;
-    if (hero.live && !reduce) drawMotes(dt, hero.p);
+    if (hero.live && !reduce && !phone) drawMotes(dt, hero.p);
+    if (mark && mark.raw !== undefined) drawMark(dt);
     if (peak.live) {
       var moved = Math.abs(ptr.tx - ptr.x) + Math.abs(ptr.ty - ptr.y) > 0.5;
       ptr.x += (ptr.tx - ptr.x) * 0.14; ptr.y += (ptr.ty - ptr.y) * 0.14;
@@ -337,9 +374,9 @@
   }
 
   function setup() {
-    measureRail(); layoutRoute(); initMotes(); initChalk();
+    measureRail(); layoutRoute(); if (!phone) initMotes(); initChalk(); initMark();
     lastPeakP = -1;
-    if (reduce) { drawMotes(0, 0); drawChalk(0.72); }   // one still frame of settled haze
+    if (reduce) { if (!phone) drawMotes(0, 0); drawChalk(0.72); }   // one still frame of settled haze
   }
   setup();
   if (document.fonts) document.fonts.ready.then(function () { measureRail(); api.layout(); api.read(); });

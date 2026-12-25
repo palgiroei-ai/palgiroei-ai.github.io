@@ -10,6 +10,7 @@
   session scratchpad. Photo budget: ≤2.5MB total, hero ≤450KB, via `sips`.
 - Copy: Roei's voice, gender-inclusive (ספורטאיות וספורטאים), stats verbatim
   from Roei. Duotone photos were rejected — don't reintroduce.
+- Home logo act (`#mark`): 90+90 pre-rendered frames in `assets/logo3d/{m,d}`, made by `~/claude-projects/logo-3d/web_frames.mjs`. Hero tone, shadow and soft edges are baked into `hero-wall-m/-d`, `about-m/-d`, `hero-climber-s`; no live mask/filter there (iPhone scroll jank).
 - Photo replaced under same filename → bump `?v=N` cache-buster in index.html.
 - Service mockups: structure/colors from Roei's real sheets (#1f1434 /
   #f7efdf / #d9d2e9), data always fictional; never invent metrics. Reference
