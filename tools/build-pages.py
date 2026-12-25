@@ -63,30 +63,33 @@ PAGES["online-coaching"] = dict(
     lead="מאמן של חברי וחברות נבחרת ישראל, שהוא גם פיזיותרפיסט. תוכנית שנבנית סביבכם ומשתנה לפי מה שקורה באימונים, בכל מקום בארץ ובכל קיר.",
     photo_in_body=True, cta="לשיחת היכרות בוואטסאפ", wa="היי רועי, אשמח לשמוע על ליווי אונליין", ask="ספרו לי מה המטרה הבאה שלכם.",
     body="""
+<section class="band band--dark">
 <h2>ככה זה נראה</h2>
-<div class="shots">
+<div class="shots" tabindex="0" role="group" aria-label="צילומי מסך מהאפליקציה">
 <figure><img src="/assets/app-plan.webp" alt="מסך התוכנית השבועית באפליקציה" width="780" height="852"><figcaption><strong>התוכנית שלכם</strong>מה עושים השבוע, כמה ובאיזו רמה, עם הערות ממני.</figcaption></figure>
 <figure><img src="/assets/app-home.webp" alt="מסך הבית: כמה אימונים בוצעו השבוע" width="780" height="852"><figcaption><strong>השבוע שלכם</strong>מתאמנים מתי שנוח, מסמנים מה עשיתם ורואים מה נשאר.</figcaption></figure>
 <figure><img src="/assets/app-chat.webp" alt="צ׳אט עם רועי באפליקציה" width="780" height="852"><figcaption><strong>אני בצד השני</strong>קורא את התיעוד, עונה ומעדכן את האימון הבא.</figcaption></figure>
 </div>
 <p class="note">הצילומים מהאפליקציה, עם נתונים לדוגמה.</p>
+</section>
 <h2>למי זה מתאים</h2>
-<ul>
+<ul class="ticks">
 <li>תקועים באותו דירוג ולא בטוחים על מה לעבוד.</li>
 <li>מתאמנים הרבה, אבל בלי תוכנית.</li>
 <li>חוזרים לטפס אחרי פציעה ורוצים לעלות בעומס בהדרגה.</li>
 <li>מתכוננים לתחרות או לפרויקט.</li>
 <li>גרים רחוק ממאמן או מאמנת, או מתאמנים בשעות לא קבועות.</li>
 </ul>
+<section class="band band--sand">
 <h2>מה כלול</h2>
-<ul>
-<li><strong>תוכנית אישית:</strong> טיפוס, כוח, אצבעות ומוביליטי, לפי המטרה, הציוד והזמן שלכם.</li>
-<li><strong>אפליקציה:</strong> התוכנית, התיעוד והמעקב במקום אחד.</li>
-<li><strong>ניתוח וידאו:</strong> שולחים ניסיון או תרגיל ומקבלים פידבק.</li>
-<li><strong>קשר איתי:</strong> שאלות והתאמות לאורך הדרך.</li>
-<li><strong>עין של פיזיותרפיסט:</strong> אם מופיע כאב, מתאימים את התוכנית.</li>
+<ul class="cards">
+<li><strong>תוכנית אישית</strong>טיפוס, כוח, אצבעות ומוביליטי, לפי המטרה, הציוד והזמן שלכם.</li>
+<li><strong>אפליקציה</strong>התוכנית, התיעוד והמעקב במקום אחד.</li>
+<li><strong>ניתוח וידאו</strong>שולחים ניסיון או תרגיל ומקבלים פידבק.</li>
+<li><strong>קשר איתי</strong>שאלות והתאמות לאורך הדרך.</li>
+<li><strong>עין של פיזיותרפיסט</strong>אם מופיע כאב, מתאימים את התוכנית.</li>
 </ul>
-<figure><img src="/assets/svc-remote.webp" loading="lazy" alt="רועי מצלם בתחרות" width="1000" height="1000"></figure>
+</section>
 <h2>מה כותבים לי</h2>
 <p class="note">מתוך הודעות שקיבלתי לאורך השנים, במילים המקוריות ובלי שמות. חלקן קוצרו.</p>
 <figure class="big"><blockquote>חייב להתלהב על עצמי קצת, <bdi dir="ltr">7a</bdi> ל־<bdi dir="ltr">7c+</bdi> בשנה. חייב לומר תודה על הכל... לא היה קורה בלעדיך.</blockquote><figcaption>מתאמן אחרי שנה של תוכניות ואימונים אישיים</figcaption></figure>
@@ -121,13 +124,20 @@ PAGES["online-coaching"] = dict(
 <li class="q"><blockquote>אתה אדם נדיר, מקור לעוצמה ורוגע, מלא ברגישות ואכפתיות יחד עם מקצועיות מעוררת השראה.</blockquote><p>אמא של ספורטאי תחרותי</p></li>
 <li class="q"><blockquote>אני מרגיש שממש השתפרתי בפאן המנטלי וזה עוזר לי הרבה.</blockquote><p>ספורטאי תחרותי</p></li>
 </ul>
-<h2>איך מתחילים</h2>
-<ol><li><strong>שיחת היכרות:</strong> מטרות, ניסיון, ציוד וזמן פנוי.</li><li><strong>תוכנית ראשונה</strong> באפליקציה.</li><li><strong>מתאמנים ומתעדים,</strong> ואני מתאים תוך כדי.</li></ol>
-<h2>מסגרת ומחיר</h2>
-<p>מחיר ופרטים בשיחת ההיכרות, אחרי שמבינים מה אתם צריכים.</p>
-<h2>רוצים להתחיל בקטן?</h2>
+<section class="band band--lilac">
+<div class="split">
+<div><h2>איך מתחילים</h2>
+<ol class="steps"><li><strong>שיחת היכרות:</strong> מטרות, ניסיון, ציוד וזמן פנוי.</li><li><strong>תוכנית ראשונה</strong> באפליקציה.</li><li><strong>מתאמנים ומתעדים,</strong> ואני מתאים תוך כדי.</li></ol></div>
+<figure><img src="/assets/svc-remote.webp" loading="lazy" alt="רועי מצלם בתחרות" width="1000" height="1000"></figure>
+</div>
+</section>
+<div class="pair">
+<div><h2>מסגרת ומחיר</h2>
+<p>מחיר ופרטים בשיחת ההיכרות, אחרי שמבינים מה אתם צריכים.</p></div>
+<div><h2>רוצים להתחיל בקטן?</h2>
 <p><strong>פגישת ייעוץ של 90 דקות.</strong> עוברים על המטרות ועל האימונים שלכם, ומקבלים סיכום כתוב והכוונה לאימון עצמאי.</p>
-<p><a href="https://wa.me/972507721477?text=%D7%94%D7%99%D7%99%20%D7%A8%D7%95%D7%A2%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%A4%D7%92%D7%99%D7%A9%D7%AA%20%D7%99%D7%99%D7%A2%D7%95%D7%A5">לשאול על פגישת ייעוץ</a></p>""",
+<p><a href="https://wa.me/972507721477?text=%D7%94%D7%99%D7%99%20%D7%A8%D7%95%D7%A2%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%A4%D7%92%D7%99%D7%A9%D7%AA%20%D7%99%D7%99%D7%A2%D7%95%D7%A5">לשאול על פגישת ייעוץ</a></p></div>
+</div>""",
     faq=[("האם צריך להיות מטפסים מתקדמים?", "לא. התוכנית נבנית לפי הרמה והניסיון שלכם."),
          ("מה ההבדל בין ליווי אונליין לתוכנית מוכנה?", "תוכנית מוכנה זהה לכולם. בליווי אישי התוכנית נבנית סביבכם ומשתנה לפי הביצוע, העומס וההתקדמות."),
          ("כמה פעמים בשבוע צריך להתאמן?", "אין מספר קבוע. התוכנית נבנית סביב הזמן שיש לכם בפועל."),
@@ -232,7 +242,7 @@ HEAD = """<!doctype html>
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/favicon-palgi.png">
 <link rel="stylesheet" href="/fonts.css?v=1">
-<link rel="stylesheet" href="/legal.css?v=7">
+<link rel="stylesheet" href="/legal.css?v=8">
 {ld}
 </head>
 <body class="service">
