@@ -41,3 +41,7 @@ footer a { color: var(--ink); }
 .stat { width: 100%; border-collapse: collapse; margin: 1rem 0; font-variant-numeric: tabular-nums; }
 .stat th, .stat td { padding: 0.55rem 0.4rem; text-align: start; vertical-align: bottom; border-bottom: 1px solid var(--hair); }
 .stat thead th { font-size: 0.9rem; color: var(--accent); }
+/* Contact box that closes an article */
+.ask { text-align: center; padding: 1.5rem 1.25rem; }
+.ask strong { font-size: 1.2rem; line-height: 1.4; }
+.ask .cta { margin: 0.75rem 0 0.5rem; }

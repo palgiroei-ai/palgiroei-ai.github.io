@@ -2,6 +2,7 @@
 Run: python3 tools/build-pages.py   (from the repo root). Edit the texts here, not the generated files.
 Facts only: everything here already appears on the site or was approved by Roei. No prices, no promises of results."""
 import datetime, html, json, os, re, sys
+import urllib.parse
 sys.path.insert(0, os.path.dirname(__file__))
 from articles import ARTICLES, FEATURED
 ARTICLES = {k: v for k, v in ARTICLES.items() if not v.get("draft")}
@@ -179,7 +180,7 @@ HEAD = """<!doctype html>
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/favicon-palgi.png">
 <link rel="stylesheet" href="/fonts.css?v=1">
-<link rel="stylesheet" href="/legal.css?v=3">
+<link rel="stylesheet" href="/legal.css?v=4">
 {ld}
 </head>
 <body class="service">
@@ -268,14 +269,18 @@ for slug, a in ARTICLES.items():
     faq = "\n".join(f"<h3>{q}</h3>\n<p>{t}</p>" for q, t in a["faq"])
     src = "\n".join(f'  <li><a href="{esc(u)}" rel="noopener">{n}</a></li>' for n, u in a["sources"])
     svc = PAGES[a["service"]]
+    # The message names the article, so Roei can see which one brought the enquiry.
+    wa = WA.split("?")[0] + "?text=" + urllib.parse.quote(f'היי רועי, קראתי את המאמר "{a["h1"]}" ורציתי לשאול')
     write(f"articles/{slug}/index.html", HEAD.format(lang="he", dir="rtl", title=esc(a["title"]), desc=esc(a["desc"]), url=url, alt="", ld=ld(graph)) + TOP + f"""<h1>{a["h1"]}</h1>
 <p class="lead">{a["lead"]}</p>
 <p class="note">מאת <a href="/">רועי פלגי</a>, מאמן טיפוס תחרותי ופיזיותרפיסט</p>
 {a["body"].strip()}
 <h2>שאלות נפוצות</h2>
 {faq}
-<div class="box">
-  <p><strong>רוצים עזרה אישית?</strong> <a href="/{a["service"]}/">{svc["h1"]}</a> או <a href="{WA}">כתבו לי בוואטסאפ</a>.</p>
+<div class="box ask">
+  <p><strong>{a.get("cta", "רוצים עזרה אישית?")}</strong></p>
+  <p><a class="cta" href="{esc(wa)}">כתבו לי בוואטסאפ</a></p>
+  <p class="note">עוד על השירות: <a href="/{a["service"]}/">{svc["h1"]}</a></p>
 </div>
 <h2>מקורות</h2>
 <ul class="note">
