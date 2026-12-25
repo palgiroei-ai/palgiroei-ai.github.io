@@ -1,7 +1,10 @@
 """Builds the service pages (HE), the English page, sitemap.xml and robots.txt, and refreshes the JSON-LD in index.html.
 Run: python3 tools/build-pages.py   (from the repo root). Edit the texts here, not the generated files.
 Facts only: everything here already appears on the site or was approved by Roei. No prices, no promises of results."""
-import datetime, html, json, os, re
+import datetime, html, json, os, re, sys
+sys.path.insert(0, os.path.dirname(__file__))
+from articles import ARTICLES
+ARTICLES = {k: v for k, v in ARTICLES.items() if not v.get("draft")}
 
 SITE = "https://palgitraining.com"
 TODAY = datetime.date.today().isoformat()
@@ -236,6 +239,60 @@ for slug, p in PAGES.items():
 </html>
 """)
 
+FOOT = """<footer>
+  <p>© רועי פלגי · PalgiTraining · עוסק מורשה 204483234 · תל אביב</p>
+  <nav aria-label="מידע ומסמכים">
+    <a href="/accessibility.html">הצהרת נגישות</a>
+    <a href="/privacy.html">מדיניות פרטיות</a>
+    <a href="/terms.html">תנאי שימוש ושירות</a>
+  </nav>
+</footer>
+</body>
+</html>
+"""
+TOP = """<a class="skip" href="#main">דלגו לתוכן הראשי</a>
+<header><div class="wrap">
+  <a href="/"><img src="/assets/logo-palgitraining.svg" width="932" height="301" alt="PalgiTraining, לדף הבית"></a>
+  <a class="home" href="/articles/">מאמרים</a>
+</div></header>
+<main id="main"><div class="wrap">
+"""
+BIZ_SHORT = {k: v for k, v in BUSINESS.items() if k != "hasOfferCatalog"}
+for slug, a in ARTICLES.items():
+    url = f"{SITE}/articles/{slug}/"
+    published = a.get("published", TODAY)   # set "published" in articles.py on the day it goes live
+    graph = [{"@type": "Article", "@id": url + "#article", "headline": a["h1"], "description": a["desc"], "inLanguage": "he", "mainEntityOfPage": url,
+              "image": SITE + "/assets/og.png", "datePublished": published, "author": {"@id": SITE + "/#roei"}, "publisher": {"@id": SITE + "/#business"}},
+             {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": t}} for q, t in a["faq"]]},
+             BIZ_SHORT, PERSON]
+    faq = "\n".join(f"<h3>{q}</h3>\n<p>{t}</p>" for q, t in a["faq"])
+    src = "\n".join(f'  <li><a href="{esc(u)}" rel="noopener">{n}</a></li>' for n, u in a["sources"])
+    svc = PAGES[a["service"]]
+    write(f"articles/{slug}/index.html", HEAD.format(lang="he", dir="rtl", title=esc(a["title"]), desc=esc(a["desc"]), url=url, alt="", ld=ld(graph)) + TOP + f"""<h1>{a["h1"]}</h1>
+<p class="lead">{a["lead"]}</p>
+<p class="note">מאת <a href="/">רועי פלגי</a>, מאמן טיפוס תחרותי ופיזיותרפיסט</p>
+{a["body"].strip()}
+<h2>שאלות נפוצות</h2>
+{faq}
+<div class="box">
+  <p><strong>רוצים עזרה אישית?</strong> <a href="/{a["service"]}/">{svc["h1"]}</a> או <a href="{WA}">כתבו לי בוואטסאפ</a>.</p>
+</div>
+<h2>מקורות</h2>
+<ul class="note">
+{src}
+</ul>
+<p class="note">המידע כללי ואינו ייעוץ רפואי או תחליף לבדיקה אישית.</p>
+</div></main>
+""" + FOOT)
+url = SITE + "/articles/"
+items = "\n".join(f'<h2><a href="/articles/{s}/">{a["h1"]}</a></h2>\n<p>{a["lead"]}</p>' for s, a in ARTICLES.items())
+write("articles/index.html", HEAD.format(lang="he", dir="rtl", title="מאמרים על אימון טיפוס, פציעות ותחרויות | רועי פלגי",
+      desc="מאמרים מאת רועי פלגי, מאמן טיפוס ופיזיותרפיסט: אימון אצבעות, פציעות טיפוס, הכנה לתחרויות ועוד.", url=url, alt="", ld=ld([BIZ_SHORT, PERSON])) + TOP.replace('href="/articles/">מאמרים', 'href="/">לדף הבית') + f"""<h1>מאמרים</h1>
+<p class="lead">אימון, פציעות ותחרויות, בגובה העיניים.</p>
+{items}
+</div></main>
+""" + FOOT)
+
 url = SITE + "/en/"
 write("en/index.html", HEAD.format(lang="en", dir="ltr", title=esc(EN["title"]), desc=esc(EN["desc"]), url=url, alt=HREFLANG,
       ld=ld([{k: v for k, v in BUSINESS.items() if k != "hasOfferCatalog"}, PERSON])) + f"""<a class="skip" href="#main">Skip to main content</a>
@@ -273,7 +330,7 @@ new, n = re.subn(r"<!-- seo:start.*?<!-- seo:end -->", lambda m: block, home, fl
 assert n == 1, "seo markers missing in index.html"
 write("index.html", new)
 
-urls = ["/"] + [f"/{s}/" for s in PAGES] + ["/en/", "/accessibility.html", "/privacy.html", "/terms.html"]
+urls = ["/"] + [f"/{s}/" for s in PAGES] + ["/articles/"] + [f"/articles/{s}/" for s in ARTICLES] + ["/en/", "/accessibility.html", "/privacy.html", "/terms.html"]
 write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
       "".join(f"  <url><loc>{SITE}{u}</loc>" + (f"<lastmod>{TODAY}</lastmod>" if not u.endswith(".html") else "") + "</url>\n" for u in urls) + "</urlset>\n")
 write("robots.txt", f"# Open to all crawlers, including search and AI assistants.\nUser-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
