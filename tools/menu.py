@@ -1,5 +1,5 @@
 """The site menu, shared by the home page, the generated pages and the legal pages."""
-HEAD = '<link rel="stylesheet" href="/menu.css?v=1">\n<script src="/menu.js?v=1" defer></script>'
+HEAD = '<link rel="stylesheet" href="/menu.css?v=2">\n<script src="/menu.js?v=1" defer></script>'
 BUTTON = ('<button class="menu-btn" type="button" aria-haspopup="dialog" aria-controls="site-menu" aria-label="תפריט">'
           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>')
 LINKS = [("/", "דף הבית"), ("/online-coaching/", "אימון מרחוק"), ("/climbing-coach/", "אימון תחרותי"),
@@ -7,7 +7,10 @@ LINKS = [("/", "דף הבית"), ("/online-coaching/", "אימון מרחוק"),
 _main = "\n".join(f'      <li><a href="{u}">{t}</a></li>' for u, t in LINKS)
 DIALOG = f'''<dialog class="menu" id="site-menu" aria-label="תפריט האתר">
   <div class="menu__in">
-    <button class="menu__close" type="button" aria-label="סגירת התפריט"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="menu__top">
+      <a href="/" aria-label="PalgiTraining, לדף הבית"><img src="/assets/logo-palgitraining.svg" width="932" height="301" alt=""></a>
+      <button class="menu__close" type="button" aria-label="סגירת התפריט"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
     <nav aria-label="עמודי האתר"><ul class="menu__main">
 {_main}
     </ul></nav>
