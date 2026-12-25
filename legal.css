@@ -45,3 +45,13 @@ footer a { color: var(--ink); }
 .ask { text-align: center; padding: 1.5rem 1.25rem; }
 .ask strong { font-size: 1.2rem; line-height: 1.4; }
 .ask .cta { margin: 0.75rem 0 0.5rem; }
+/* Online coaching page: app screens and quotes */
+.shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+.service .shots figure { margin: 0; }
+.service .shots img { border: 1px solid var(--hair); border-radius: 14px; max-height: none; object-fit: contain; }
+.shots figcaption { margin-top: 0.5rem; line-height: 1.5; }
+.shots strong { display: block; color: var(--ink); font-size: 1rem; }
+.quotes { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0; }
+.service .q { margin: 0; background: #fff; border-radius: 10px; padding: 1.1rem 1.25rem; display: flex; flex-direction: column; justify-content: space-between; }
+.q blockquote { margin: 0 0 0.6rem; font-weight: 500; line-height: 1.6; }
+@media (max-width: 640px) { .shots, .quotes { grid-template-columns: 1fr; } .shots { gap: 1.75rem; } }

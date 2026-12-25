@@ -60,26 +60,55 @@ PAGES["online-coaching"] = dict(
     title="תוכנית אימון טיפוס אישית וליווי אונליין | רועי פלגי",
     desc="תוכנית אימון טיפוס אישית עם ליווי אונליין של מאמן טיפוס ופיזיותרפיסט: אפליקציה עם התוכנית והמעקב, ניתוח וידאו וזמינות לשאלות בוואטסאפ.",
     h1="תוכנית אימון טיפוס וליווי אונליין",
-    lead="תוכנית אישית סביב המטרות, הרמה והזמן שלכם, עם קשר רציף. תהליך מובנה, לא קובץ במייל.",
+    lead="מאמן של חברי וחברות נבחרת ישראל, שהוא גם פיזיותרפיסט. תוכנית שנבנית סביבכם ומשתנה לפי מה שקורה באימונים, בכל מקום בארץ ובכל קיר.",
+    photo_in_body=True, cta="לשיחת היכרות בוואטסאפ", wa="היי רועי, אשמח לשמוע על ליווי אונליין", ask="ספרו לי מה המטרה הבאה שלכם.",
     body="""
-<p>אימון מרחוק מתאים למטפסות ולמטפסים שרוצים להתקדם עם תוכנית מסודרת, בכל מקום בארץ ובכל קיר. אני בונה את התוכנית, עוקב אחרי הביצוע ומתאים אותה תוך כדי תנועה.</p>
-<h2>מה מקבלים</h2>
+<h2>ככה זה נראה</h2>
+<div class="shots">
+<figure><img src="/assets/app-plan.webp" alt="מסך התוכנית השבועית באפליקציה" width="780" height="852"><figcaption><strong>התוכנית שלכם</strong>מה עושים השבוע, כמה ובאיזו רמה, עם הערות ממני.</figcaption></figure>
+<figure><img src="/assets/app-home.webp" alt="מסך הבית: כמה אימונים בוצעו השבוע" width="780" height="852"><figcaption><strong>השבוע שלכם</strong>מתאמנים מתי שנוח, מסמנים מה עשיתם ורואים מה נשאר.</figcaption></figure>
+<figure><img src="/assets/app-chat.webp" alt="צ׳אט עם רועי באפליקציה" width="780" height="852"><figcaption><strong>אני בצד השני</strong>קורא את התיעוד, עונה ומעדכן את האימון הבא.</figcaption></figure>
+</div>
+<p class="note">הצילומים מהאפליקציה, עם נתונים לדוגמה.</p>
+<h2>למי זה מתאים</h2>
 <ul>
-  <li><strong>תוכנית אימון אישית:</strong> טיפוס, כוח, אצבעות ומוביליטי, לפי המטרות והזמן שיש לכם.</li>
-  <li><strong>אפליקציה אישית:</strong> התוכנית, התיעוד והמעקב במקום אחד.</li>
-  <li><strong>ניתוח וידאו:</strong> שולחים סרטון של ניסיון או תרגיל ומקבלים פידבק.</li>
-  <li><strong>זמינות לשאלות</strong> בוואטסאפ לאורך הדרך.</li>
-  <li><strong>עין של פיזיותרפיסט:</strong> אם מופיע כאב או עומס, מתאימים את התוכנית.</li>
+<li>תקועים באותו דירוג ולא בטוחים על מה לעבוד.</li>
+<li>מתאמנים הרבה, אבל בלי תוכנית.</li>
+<li>חוזרים לטפס אחרי פציעה ורוצים לעלות בעומס בהדרגה.</li>
+<li>מתכוננים לתחרות או לפרויקט.</li>
+<li>גרים רחוק ממאמן או מאמנת, או מתאמנים בשעות לא קבועות.</li>
 </ul>
-<h2>איך זה עובד</h2>
-<ol>
-  <li>שיחת היכרות: מטרות, ניסיון, ציוד וזמן פנוי.</li>
-  <li>בניית תוכנית אישית.</li>
-  <li>אימונים ותיעוד באפליקציה, עם פידבק והתאמות שוטפים.</li>
-</ol>""",
+<h2>מה כלול</h2>
+<ul>
+<li><strong>תוכנית אישית:</strong> טיפוס, כוח, אצבעות ומוביליטי, לפי המטרה, הציוד והזמן שלכם.</li>
+<li><strong>אפליקציה:</strong> התוכנית, התיעוד והמעקב במקום אחד.</li>
+<li><strong>ניתוח וידאו:</strong> שולחים ניסיון או תרגיל ומקבלים פידבק.</li>
+<li><strong>קשר איתי:</strong> שאלות והתאמות לאורך הדרך.</li>
+<li><strong>עין של פיזיותרפיסט:</strong> אם מופיע כאב, מתאימים את התוכנית.</li>
+</ul>
+<figure><img src="/assets/svc-remote.webp" loading="lazy" alt="רועי מצלם בתחרות" width="1000" height="1000"></figure>
+<h2>מה כותבים לי</h2>
+<p class="note">מתוך הודעות ותיעוד אימונים, בלי שמות.</p>
+<div class="quotes">
+<figure class="q"><blockquote>אתה השותף הכי טוב שיכולתי לבקש עבור [הבן שלי] ועבורי. עברנו שנה מלאה באתגרים, רגעי שיא ורגעי שפל. אתה לא נחת לרגע, תמיד מכיל, מייעץ, מלווה, תומך עם אמונה מלאה ב[ו] ובדרך.</blockquote><figcaption>אמא של ספורטאי תחרותי</figcaption></figure>
+<figure class="q"><blockquote>אתה אדם נדיר, מקור לעוצמה ורוגע, מלא ברגישות ואכפתיות יחד עם מקצועיות מעוררת השראה.</blockquote><figcaption>אמא של ספורטאי תחרותי</figcaption></figure>
+<figure class="q"><blockquote>הרגשתי הרבה יותר קליל ונינוח על הקיר מבדרך כלל, והצלחתי לסגור כמה וכמה מסלולים שכבר ניסיתי בעבר ולא הצלחתי</blockquote><figcaption>ספורטאי תחרותי</figcaption></figure>
+<figure class="q"><blockquote>אני מרגיש שממש השתפרתי בפאן המנטלי וזה עוזר לי הרבה.</blockquote><figcaption>ספורטאי תחרותי</figcaption></figure>
+<figure class="q"><blockquote>ממש עזרת לי באותו יום והיה אימון טוב</blockquote><figcaption>ספורטאית תחרותית</figcaption></figure>
+<figure class="q"><blockquote>מרגיש שכל התרגילים בשליטה ובשיפור ביחס לפעמים קודמות</blockquote><figcaption>מתאמן אונליין</figcaption></figure>
+
+</div>
+<h2>איך מתחילים</h2>
+<ol><li><strong>שיחת היכרות:</strong> מטרות, ניסיון, ציוד וזמן פנוי.</li><li><strong>תוכנית ראשונה</strong> באפליקציה.</li><li><strong>מתאמנים ומתעדים,</strong> ואני מתאים תוך כדי.</li></ol>
+<h2>מסגרת ומחיר</h2>
+<p>מחיר ופרטים בשיחת ההיכרות, אחרי שמבינים מה אתם צריכים.</p>
+<h2>רוצים להתחיל בקטן?</h2>
+<p><strong>פגישת ייעוץ של 90 דקות.</strong> עוברים על המטרות ועל האימונים שלכם, ומקבלים סיכום כתוב והכוונה לאימון עצמאי.</p>
+<p><a href="https://wa.me/972507721477?text=%D7%94%D7%99%D7%99%20%D7%A8%D7%95%D7%A2%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%A4%D7%92%D7%99%D7%A9%D7%AA%20%D7%99%D7%99%D7%A2%D7%95%D7%A5">לשאול על פגישת ייעוץ</a></p>""",
     faq=[("האם צריך להיות מטפסים מתקדמים?", "לא. התוכנית נבנית לפי הרמה והניסיון שלכם."),
          ("מה ההבדל בין ליווי אונליין לתוכנית מוכנה?", "תוכנית מוכנה זהה לכולם. בליווי אישי התוכנית נבנית סביבכם ומשתנה לפי הביצוע, העומס וההתקדמות."),
-         ("כמה פעמים בשבוע צריך להתאמן?", "אין מספר קבוע. התוכנית נבנית סביב הזמן שיש לכם בפועל.")])
+         ("כמה פעמים בשבוע צריך להתאמן?", "אין מספר קבוע. התוכנית נבנית סביב הזמן שיש לכם בפועל."),
+         ("אין לי חדר כושר. אפשר?", "כן. בשיחת ההיכרות עוברים על הציוד שיש לכם, ובונים לפיו.")])
 
 PAGES["climbing-technique"] = dict(
     nav="שיעורי טכניקה", img="svc-tech.webp", w=1000, h=1778, alt="רועי מצביע על הקיר ומסביר למטפסת", credit="צילום: CROATIA CLIMBING CLUB",
@@ -180,7 +209,7 @@ HEAD = """<!doctype html>
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/favicon-palgi.png">
 <link rel="stylesheet" href="/fonts.css?v=1">
-<link rel="stylesheet" href="/legal.css?v=4">
+<link rel="stylesheet" href="/legal.css?v=5">
 {ld}
 </head>
 <body class="service">
@@ -202,7 +231,11 @@ for slug, p in PAGES.items():
         {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in p["faq"]]},
         {k: v for k, v in BUSINESS.items() if k != "hasOfferCatalog"}, PERSON]
     others = "\n".join(f'    <li><a href="/{s}/">{o["h1"]}</a></li>' for s, o in PAGES.items() if s != slug)
+    wa = WA + ("?text=" + urllib.parse.quote(p["wa"]) if p.get("wa") else "")
+    ask = f'<strong>{p["ask"]}</strong></p>\n  <p><a class="cta" href="{esc(wa)}">כתבו לי בוואטסאפ</a>' if p.get("ask") else "<strong>מתחילים בשיחת היכרות.</strong> כתבו לי ונחשוב יחד מה מתאים לכם."
     credit = f'<figcaption>{p["credit"]}</figcaption>' if p["credit"] else ""
+    # photo_in_body: the page places its photo itself
+    photo = "" if p.get("photo_in_body") else f'<figure><img src="/assets/{p["img"]}" width="{p["w"]}" height="{p["h"]}" alt="{p["alt"]}">{credit}</figure>'
     faq = "\n".join(f"<h3>{q}</h3>\n<p>{a}</p>" for q, a in p["faq"])
     write(f"{slug}/index.html", HEAD.format(lang="he", dir="rtl", title=esc(p["title"]), desc=esc(p["desc"]), url=url, alt="", ld=ld(graph)) + f"""<a class="skip" href="#main">דלגו לתוכן הראשי</a>
 <header><div class="wrap">
@@ -212,13 +245,13 @@ for slug, p in PAGES.items():
 <main id="main"><div class="wrap">
 <h1>{p["h1"]}</h1>
 <p class="lead">{p["lead"]}</p>
-<p><a class="cta" href="{WA}">דברו איתי בוואטסאפ</a></p>
-<figure><img src="/assets/{p["img"]}" width="{p["w"]}" height="{p["h"]}" alt="{p["alt"]}">{credit}</figure>
+<p><a class="cta" href="{esc(wa)}">{p.get("cta", "דברו איתי בוואטסאפ")}</a></p>
+{photo}
 {p["body"].strip()}
 <h2>שאלות נפוצות</h2>
 {faq}
-<div class="box">
-  <p><strong>מתחילים בשיחת היכרות.</strong> כתבו לי ונחשוב יחד מה מתאים לכם.</p>
+<div class="box{" ask" if p.get("ask") else ""}">
+  <p>{ask}</p>
   <p><a href="{WA}">וואטסאפ</a> · <a href="tel:+972507721477" dir="ltr">050-7721477</a> · <a href="mailto:palgitraining@gmail.com">palgitraining@gmail.com</a></p>
 </div>
 <nav aria-label="שירותים נוספים">
