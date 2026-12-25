@@ -37,3 +37,7 @@ footer a { color: var(--ink); }
 .service figcaption, .service .note { font-size: 0.875rem; color: var(--ink-soft); }
 .service .box { margin-top: 2rem; }
 .cta { display: inline-block; padding: 0.7rem 1.5rem; border-radius: 6px; background: var(--ink); color: var(--canvas); font-weight: 700; text-decoration: none; }
+/* Figures in articles */
+.stat { width: 100%; border-collapse: collapse; margin: 1rem 0; font-variant-numeric: tabular-nums; }
+.stat th, .stat td { padding: 0.55rem 0.4rem; text-align: start; vertical-align: bottom; border-bottom: 1px solid var(--hair); }
+.stat thead th { font-size: 0.9rem; color: var(--accent); }

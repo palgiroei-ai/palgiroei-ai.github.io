@@ -179,7 +179,7 @@ HEAD = """<!doctype html>
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/favicon-palgi.png">
 <link rel="stylesheet" href="/fonts.css?v=1">
-<link rel="stylesheet" href="/legal.css?v=2">
+<link rel="stylesheet" href="/legal.css?v=3">
 {ld}
 </head>
 <body class="service">
