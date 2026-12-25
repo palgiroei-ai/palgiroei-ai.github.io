@@ -232,7 +232,7 @@ HEAD = """<!doctype html>
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/favicon-palgi.png">
 <link rel="stylesheet" href="/fonts.css?v=1">
-<link rel="stylesheet" href="/legal.css?v=6">
+<link rel="stylesheet" href="/legal.css?v=7">
 {ld}
 </head>
 <body class="service">
@@ -255,15 +255,15 @@ for slug, p in PAGES.items():
         {k: v for k, v in BUSINESS.items() if k != "hasOfferCatalog"}, PERSON]
     others = "\n".join(f'    <li><a href="/{s}/">{o["h1"]}</a></li>' for s, o in PAGES.items() if s != slug)
     wa = WA + ("?text=" + urllib.parse.quote(p["wa"]) if p.get("wa") else "")
-    ask = f'<strong>{p["ask"]}</strong></p>\n  <p><a class="cta" href="{esc(wa)}">כתבו לי בוואטסאפ</a>' if p.get("ask") else "<strong>מתחילים בשיחת היכרות.</strong> כתבו לי ונחשוב יחד מה מתאים לכם."
+    ask = f'<strong>{p["ask"]}</strong></p>\n  <p><a class="cta" href="{esc(wa)}">כתבו לי בוואטסאפ</a>' if p.get("ask") else f'<strong>מתחילים בשיחת היכרות.</strong> כתבו לי ונחשוב יחד מה מתאים לכם.</p>\n  <p><a class="cta" href="{esc(wa)}">כתבו לי בוואטסאפ</a>'
     credit = f'<figcaption>{p["credit"]}</figcaption>' if p["credit"] else ""
     # photo_in_body: the page places its photo itself
     photo = "" if p.get("photo_in_body") else f'<figure><img src="/assets/{p["img"]}" width="{p["w"]}" height="{p["h"]}" alt="{p["alt"]}">{credit}</figure>'
-    faq = "\n".join(f"<h3>{q}</h3>\n<p>{a}</p>" for q, a in p["faq"])
+    faq = "\n".join(f"<div><h3>{q}</h3>\n<p>{a}</p></div>" for q, a in p["faq"])
     write(f"{slug}/index.html", HEAD.format(lang="he", dir="rtl", title=esc(p["title"]), desc=esc(p["desc"]), url=url, alt="", ld=ld(graph)) + f"""<a class="skip" href="#main">דלגו לתוכן הראשי</a>
 <header><div class="wrap">
   <a href="/"><img src="/assets/logo-palgitraining.svg" width="932" height="301" alt="PalgiTraining, לדף הבית"></a>
-  <a class="home" href="/">לדף הבית</a>
+  <div class="top"><a class="home" href="/">לדף הבית</a><a class="cta cta--sm" href="{WA}">דברו איתי</a></div>
 </div></header>
 <main id="main"><div class="wrap">
 <h1>{p["h1"]}</h1>
@@ -272,14 +272,16 @@ for slug, p in PAGES.items():
 {photo}
 {p["body"].strip()}
 <h2>שאלות נפוצות</h2>
+<div class="faq">
 {faq}
+</div>
 <div class="box{" ask" if p.get("ask") else ""}">
   <p>{ask}</p>
   <p><a href="{WA}">וואטסאפ</a> · <a href="tel:+972507721477" dir="ltr">050-7721477</a> · <a href="mailto:palgitraining@gmail.com">palgitraining@gmail.com</a></p>
 </div>
 <nav aria-label="שירותים נוספים">
   <h2>עוד דרכים לעבוד יחד</h2>
-  <ul>
+  <ul class="rows">
 {others}
   </ul>
 </nav>
@@ -307,12 +309,12 @@ FOOT = """<footer>
 </body>
 </html>
 """
-TOP = """<a class="skip" href="#main">דלגו לתוכן הראשי</a>
+TOP = f"""<a class="skip" href="#main">דלגו לתוכן הראשי</a>
 <header><div class="wrap">
   <a href="/"><img src="/assets/logo-palgitraining.svg" width="932" height="301" alt="PalgiTraining, לדף הבית"></a>
-  <a class="home" href="/articles/">מאמרים</a>
+  <div class="top"><a class="home" href="/articles/">מאמרים</a><a class="cta cta--sm" href="{WA}">דברו איתי</a></div>
 </div></header>
-<main id="main"><div class="wrap">
+<main id="main" class="art"><div class="wrap">
 """
 BIZ_SHORT = {k: v for k, v in BUSINESS.items() if k != "hasOfferCatalog"}
 for slug, a in ARTICLES.items():
@@ -322,7 +324,7 @@ for slug, a in ARTICLES.items():
               "image": SITE + "/assets/og.png", "datePublished": published, "author": {"@id": SITE + "/#roei"}, "publisher": {"@id": SITE + "/#business"}},
              {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": t}} for q, t in a["faq"]]},
              BIZ_SHORT, PERSON]
-    faq = "\n".join(f"<h3>{q}</h3>\n<p>{t}</p>" for q, t in a["faq"])
+    faq = "\n".join(f"<div><h3>{q}</h3>\n<p>{t}</p></div>" for q, t in a["faq"])
     src = "\n".join(f'  <li><a href="{esc(u)}" rel="noopener">{n}</a></li>' for n, u in a["sources"])
     svc = PAGES[a["service"]]
     # The message names the article, so Roei can see which one brought the enquiry.
@@ -332,7 +334,9 @@ for slug, a in ARTICLES.items():
 <p class="note">מאת <a href="/">רועי פלגי</a>, מאמן טיפוס תחרותי ופיזיותרפיסט</p>
 {a["body"].strip()}
 <h2>שאלות נפוצות</h2>
+<div class="faq">
 {faq}
+</div>
 <div class="box ask">
   <p><strong>{a.get("cta", "רוצים עזרה אישית?")}</strong></p>
   <p><a class="cta" href="{esc(wa)}">כתבו לי בוואטסאפ</a></p>
@@ -346,7 +350,7 @@ for slug, a in ARTICLES.items():
 </div></main>
 """ + FOOT)
 url = SITE + "/articles/"
-items = "\n".join(f'<h2><a href="/articles/{s}/">{a["h1"]}</a></h2>\n<p>{a["lead"]}</p>' for s, a in ARTICLES.items())
+items = '<ul class="rows">\n' + "\n".join(f'<li><a href="/articles/{s}/"><h2>{a["h1"]}</h2><span>{a["lead"]}</span></a></li>' for s, a in ARTICLES.items()) + "\n</ul>"
 write("articles/index.html", HEAD.format(lang="he", dir="rtl", title="מאמרים על אימון טיפוס, פציעות ותחרויות | רועי פלגי",
       desc="מאמרים מאת רועי פלגי, מאמן טיפוס ופיזיותרפיסט: אימון אצבעות, פציעות טיפוס, הכנה לתחרויות ועוד.", url=url, alt="", ld=ld([BIZ_SHORT, PERSON])) + TOP.replace('href="/articles/">מאמרים', 'href="/">לדף הבית') + f"""<h1>מאמרים</h1>
 <p class="lead">אימון, פציעות ותחרויות, בגובה העיניים.</p>
@@ -359,7 +363,7 @@ write("en/index.html", HEAD.format(lang="en", dir="ltr", title=esc(EN["title"]),
       ld=ld([{k: v for k, v in BUSINESS.items() if k != "hasOfferCatalog"}, PERSON])) + f"""<a class="skip" href="#main">Skip to main content</a>
 <header><div class="wrap">
   <a href="/en/"><img src="/assets/logo-palgitraining.svg" width="932" height="301" alt="PalgiTraining"></a>
-  <a class="home" href="/" lang="he" dir="rtl">עברית</a>
+  <div class="top"><a class="home" href="/" lang="he" dir="rtl">עברית</a><a class="cta cta--sm" href="{WA}">WhatsApp</a></div>
 </div></header>
 <main id="main"><div class="wrap">
 <h1>{EN["h1"]}</h1>
@@ -369,6 +373,7 @@ write("en/index.html", HEAD.format(lang="en", dir="ltr", title=esc(EN["title"]),
 {EN["body"].strip()}
 <div class="box">
   <p><strong>Start with an intro call.</strong> Write to me and we'll work out what fits you.</p>
+  <p><a class="cta" href="{WA}">Message me on WhatsApp</a></p>
   <p><a href="{WA}">WhatsApp</a> · <a href="tel:+972507721477">+972-50-772-1477</a> · <a href="mailto:palgitraining@gmail.com">palgitraining@gmail.com</a> · <a href="https://www.instagram.com/palgi.roei/">Instagram</a></p>
 </div>
 </div></main>

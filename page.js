@@ -59,6 +59,9 @@
   // The peak gets the whole screen: the light top bar steps aside while it holds the middle of the view.
   var topBar = document.querySelector('.bar'), peakSection = document.getElementById('moment');
   if (topBar && peakSection && 'IntersectionObserver' in window) {
+    var band = document.getElementById('articles');
+    if (band) new IntersectionObserver(function (es) { topBar.classList.toggle('on-dark', es[es.length - 1].isIntersecting); },
+      { rootMargin: '-36px 0px -100% 0px' }).observe(band);
     new IntersectionObserver(function (es) { topBar.classList.toggle('is-hidden', es[0].isIntersecting); },
       { rootMargin: '-50% 0px -50% 0px' }).observe(peakSection);
   }

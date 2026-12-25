@@ -65,6 +65,10 @@ body { line-height: 1.7; letter-spacing: 0; }
 /* hidden also means out of the keyboard order: no focus may land on an invisible control */
 .bar.is-hidden { opacity: 0; pointer-events: none; visibility: hidden; transition: opacity 240ms var(--sc-ease-out), visibility 0s 240ms; }
 .bar__mark img { width: clamp(9.5rem, 13vw, 11.5rem); height: auto; }
+/* over the purple articles band the bar turns purple with a light mark (class set in page.js) */
+.bar.on-dark::before { background: linear-gradient(to bottom, var(--purple) 60%, transparent); }
+.bar.on-dark .bar__mark img { filter: brightness(0) invert(0.95); }
+.bar.on-dark .rung--main { background: var(--sc-canvas); color: var(--purple); }
 /* buttons are campus-board rungs: near-square ends, a bolt at each end,
    a lit top lip, and a small lift when you reach for one */
 .rung {
@@ -516,6 +520,13 @@ body { line-height: 1.7; letter-spacing: 0; }
   .peak__scrim { opacity: 1; }
   .route__wall { --draw: 1; --arrow: 1; }
   .route__steps li { --on: 1; --fill: 1; }
+}
+
+/* the articles sit on a purple band, so they read as a new chapter after the messages */
+#articles {
+  max-width: none; padding-inline: max(var(--sc-gutter), calc((100% - var(--sc-maxw)) / 2 + var(--sc-gutter)));
+  background: var(--purple); color: var(--sc-canvas);
+  --sc-ink: #f5f1ea; --sc-ink-soft: #d9d2e9; --sc-accent: #c8a27a; --sc-hairline: rgb(245 241 234 / 0.2);
 }
 
 /* ---------------------------------------------------------------- voices -- */
