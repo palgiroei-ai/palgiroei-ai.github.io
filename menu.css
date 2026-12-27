@@ -1,5 +1,7 @@
 /* Site menu: a button in the top bar and a purple panel (full screen on phones, side panel on wide screens). */
 .menu-btn { display: grid; place-items: center; flex: none; width: 2.75rem; height: 2.75rem; padding: 0; border: 1px solid #85603f; border-radius: 6px; background: #fff; color: #2a1a45; cursor: pointer; }
+.lang-btn { display: grid; place-items: center; flex: none; box-sizing: border-box; min-width: 2.75rem; height: 2.75rem; padding: 0 0.6rem; border: 1px solid #85603f; border-radius: 6px; background: #fff; color: #2a1a45; font-size: 0.9375rem; font-weight: 700; line-height: 1; text-decoration: none; }
+.lang-btn:focus-visible { outline: 2px solid #85603f; outline-offset: 2px; }
 .menu-btn svg { width: 1.5rem; height: 1.5rem; }
 .menu { position: fixed; inset: 0 auto 0 0; width: min(25rem, 100%); max-width: none; height: 100%; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: #2a1a45; color: #f5f1ea; overflow-y: auto; overscroll-behavior: contain; }
 .menu::backdrop { background: rgb(17 10 31 / 0.55); }
@@ -19,7 +21,7 @@
 .menu__sub a { padding: 0.55rem 1.1rem; border: 1px solid rgb(245 241 234 / 0.35); border-radius: 6px; font-weight: 700; }
 .menu__wa { display: grid; place-items: center; min-height: 3.25rem; margin-top: auto; border-radius: 6px; background: #f5f1ea; font-weight: 700; font-size: 1.125rem; }
 .menu a.menu__wa { color: #2a1a45; }
-.menu__en { align-self: center; margin-top: 0.75rem; padding: 0.4rem 1rem; font-size: 0.9375rem; }
+.menu__en { display: grid; place-items: center; min-height: 2.75rem; margin-top: 0.75rem; border: 1px solid rgb(245 241 234 / 0.35); border-radius: 6px; font-weight: 700; }
 .menu :focus-visible { outline: 2px solid #c8a27a; outline-offset: 3px; }
 @media (hover: hover) and (pointer: fine) { .menu a:not(.menu__wa):hover { color: #c8a27a; } }
 html:has(.menu[open]) { overflow: hidden; }
@@ -28,3 +30,9 @@ html:has(.menu[open]) { overflow: hidden; }
   .menu[open] { animation: menu-in 260ms cubic-bezier(0.22, 1, 0.36, 1); }
   @keyframes menu-in { from { transform: translate3d(-24%, 0, 0); opacity: 0; } to { transform: none; opacity: 1; } }
 }
+@media (max-width: 860px) {
+  .lang-btn { min-width: 2.5rem; height: 2.5rem; padding: 0 0.45rem; font-size: 0.875rem; }
+  header .top { gap: 0.5rem; }
+}
+@media (max-width: 379px) { header.bar .bar__mark img, body.service header img { width: 6.25rem; } header .top, header.bar .bar__end { gap: 0.35rem; } }
+@media (max-width: 349px) { header .lang-btn[lang="en"] { display: none; } }   /* no room; the menu has the same link */

@@ -258,6 +258,46 @@ HEAD = """<!doctype html>
 </head>
 <body class="service">
 """
+# English version of the privacy page. Hebrew source: tools/build-legal.py; change both together.
+EN_PRIVACY = """
+<h1>Privacy policy</h1>
+<p>Last updated: 27 December 2026. This is a translation of the <a href="/privacy.html" hreflang="he">Hebrew policy</a>.</p>
+<p>This policy explains how I, Roei Palgi (PalgiTraining), handle personal information related to palgitraining.com and to inquiries that come through it. I collect as little as I can and use it only for the purpose it was given for.</p>
+<h2>Who is responsible</h2>
+<p>Roei Palgi, PalgiTraining, licensed business 204483234, Tel Aviv, Israel. Email: <a href="mailto:palgitraining@gmail.com">palgitraining@gmail.com</a>. Phone: <a href="tel:+972507721477">+972-50-772-1477</a>.</p>
+<h2>What the site collects</h2>
+<ul>
+<li>The site has no forms and no advertising tools. Fonts and images load from the site itself.</li>
+<li>The site is hosted on GitHub Pages (GitHub, owned by Microsoft). Like any web server, it logs basic technical data such as IP address and browser type for security and operation. I have no access to that data.</li>
+</ul>
+<h2>Google Analytics and cookies</h2>
+<ul>
+<li><strong>Only with your consent.</strong> Unless you choose "Allow", the tool is not loaded and none of its cookies are set.</li>
+<li><strong>What is collected if you allow it:</strong> pages you visited, length of the visit, how you reached the site, device and browser type, approximate location, and a click on the WhatsApp button (without the message). Cookies with a random identifier, starting with _ga, are stored in your browser.</li>
+<li><strong>Why:</strong> to see which pages are useful and improve the site. Personalised advertising options are off, and I do not try to identify visitors.</li>
+<li><strong>Where:</strong> Google processes and stores the data, including on servers outside your country, under <a href="https://policies.google.com/privacy?hl=en">Google's privacy policy</a>.</li>
+<li><strong>Withdrawing consent:</strong> you can change your choice at any time. Choosing "No thanks" stops the collection and deletes the tool's cookies from your browser.</li>
+</ul>
+<p><button type="button" class="consent-open" data-consent-open hidden>Change my analytics choice</button></p>
+<h2>When you contact me</h2>
+<p>If you contact me by WhatsApp, email, phone or Instagram, I receive what you choose to send: name, contact details and your message, sometimes including details about training or an injury. I use it to reply and to arrange the service you asked for, and nothing else. You are not required to provide anything, but without contact details I can't get back to you. Messages are kept in the service you used: WhatsApp and Instagram (Meta) or Gmail (Google), which may store data outside your country. If we don't continue working together, I will delete our correspondence on request.</p>
+<h2>Athletes and patients</h2>
+<ul>
+<li>Information about athletes who train with me is managed in the PalgiTraining app, which has <a href="https://app.palgitraining.com/privacy">its own privacy policy</a>.</li>
+<li>Medical information given during physiotherapy is kept confidential under Israel's Patient's Rights Law and used only for treatment.</li>
+<li>Information about athletes under 18 is collected and used with their parents' knowledge and consent.</li>
+</ul>
+<h2>Photos</h2>
+<p>Athletes appear in photos only with their consent, and minors with their parents' consent. To have a photo removed, write to me.</p>
+<h2>Sharing</h2>
+<p>I do not sell, rent or pass on personal information, except to the service providers named above, where it is stored, or when the law requires it.</p>
+<h2>Marketing messages</h2>
+<p>I won't send you marketing messages unless you explicitly agreed in advance. You can ask me to stop at any time.</p>
+<h2>Your rights</h2>
+<p>You can ask to see the information I hold about you, to correct it, or to delete what does not have to be kept by law. If you are in the European Union, you may also have further rights under the GDPR, including to object to or restrict processing, to receive a copy of your data, and to complain to your local data protection authority. Write to <a href="mailto:palgitraining@gmail.com">palgitraining@gmail.com</a>.</p>
+<h2>Security and changes</h2>
+<p>I keep information in protected accounts and give access only to those who need it for the service. If this policy changes, the updated version will appear here with its date.</p>
+"""
 HREFLANG = ''.join(f'\n<link rel="alternate" hreflang="{l}" href="{SITE}{u}">' for l, u in (("he", "/"), ("en", "/en/"), ("x-default", "/")))
 
 def write(path, text):
@@ -384,11 +424,11 @@ write("articles/index.html", HEAD.format(menu=menu.HEAD + "\n", lang="he", dir="
 """ + FOOT)
 
 url = SITE + "/en/"
-write("en/index.html", HEAD.format(menu='<script src="/consent.js?v=1" defer></script>', lang="en", dir="ltr", title=esc(EN["title"]), desc=esc(EN["desc"]), url=url, alt=HREFLANG,
+write("en/index.html", HEAD.format(menu='<link rel="stylesheet" href="/menu.css?v=3">\n<script src="/consent.js?v=1" defer></script>', lang="en", dir="ltr", title=esc(EN["title"]), desc=esc(EN["desc"]), url=url, alt=HREFLANG,
       ld=ld([{k: v for k, v in BUSINESS.items() if k != "hasOfferCatalog"}, PERSON])) + f"""<a class="skip" href="#main">Skip to main content</a>
 <header><div class="wrap">
   <a href="/en/"><img src="/assets/logo-palgitraining.svg" width="932" height="301" alt="PalgiTraining"></a>
-  <div class="top"><a class="home" href="/" lang="he" dir="rtl">עברית</a><a class="cta cta--sm" href="{WA}">WhatsApp</a></div>
+  <div class="top"><a class="lang-btn" href="/" lang="he" hreflang="he" dir="rtl">עברית</a><a class="cta cta--sm" href="{WA}">WhatsApp</a></div>
 </div></header>
 <main id="main"><div class="wrap">
 <h1>{EN["h1"]}</h1>
@@ -406,9 +446,27 @@ write("en/index.html", HEAD.format(menu='<script src="/consent.js?v=1" defer></s
   <p>© Roei Palgi · PalgiTraining · Tel Aviv, Israel</p>
   <nav aria-label="Legal">
     <a href="/accessibility.html" hreflang="he">Accessibility (Hebrew)</a>
-    <a href="/privacy.html" hreflang="he">Privacy (Hebrew)</a>
+    <a href="/en/privacy/">Privacy policy</a>
     <a href="/terms.html" hreflang="he">Terms (Hebrew)</a>
   </nav>
+</footer>
+</body>
+</html>
+""")
+
+url = SITE + "/en/privacy/"
+write("en/privacy/index.html", HEAD.format(menu='<link rel="stylesheet" href="/menu.css?v=3">\n<script src="/consent.js?v=1" defer></script>', lang="en", dir="ltr", title="Privacy policy · PalgiTraining",
+      desc="What information palgitraining.com collects, why, and your rights.", url=url, alt="", ld="") + f"""<a class="skip" href="#main">Skip to main content</a>
+<header><div class="wrap">
+  <a href="/en/"><img src="/assets/logo-palgitraining.svg" width="932" height="301" alt="PalgiTraining, home"></a>
+  <div class="top"><a class="lang-btn" href="/privacy.html" lang="he" hreflang="he" dir="rtl">עברית</a></div>
+</div></header>
+<main id="main"><div class="wrap">
+{EN_PRIVACY.strip()}
+</div></main>
+<footer>
+  <p>© Roei Palgi · PalgiTraining · Tel Aviv, Israel</p>
+  <nav aria-label="Site"><a href="/en/">Home</a></nav>
 </footer>
 </body>
 </html>
@@ -441,7 +499,7 @@ new, n = re.subn(r"<!-- articles:start.*?<!-- articles:end -->", lambda m: secti
 assert n == 1, "articles markers missing in index.html"
 write("index.html", new)
 
-urls = ["/"] + [f"/{s}/" for s in PAGES] + ["/articles/"] + [f"/articles/{s}/" for s in ARTICLES] + ["/en/", "/accessibility.html", "/privacy.html", "/terms.html"]
+urls = ["/"] + [f"/{s}/" for s in PAGES] + ["/articles/"] + [f"/articles/{s}/" for s in ARTICLES] + ["/en/", "/en/privacy/", "/accessibility.html", "/privacy.html", "/terms.html"]
 write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
       "".join(f"  <url><loc>{SITE}{u}</loc>" + (f"<lastmod>{TODAY}</lastmod>" if not u.endswith(".html") else "") + "</url>\n" for u in urls) + "</urlset>\n")
 write("robots.txt", f"# Open to all crawlers, including search and AI assistants.\nUser-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")

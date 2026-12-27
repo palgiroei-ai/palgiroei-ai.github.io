@@ -48,6 +48,7 @@ PAGES["accessibility"] = ("הצהרת נגישות", "הצהרת הנגישות 
 """)
 
 PAGES["privacy"] = ("מדיניות פרטיות", "מדיניות הפרטיות של אתר PalgiTraining – איזה מידע נאסף, למה, ומה הזכויות שלכם.", """
+<p><a href="/en/privacy/" lang="en" hreflang="en" dir="ltr">Read this page in English</a></p>
 <p>מדיניות זו מסבירה איך אני, רועי פלגי (PalgiTraining), מטפל במידע אישי בקשר לאתר palgitraining.com ולפניות שמגיעות דרכו. אני מקפיד לאסוף כמה שפחות מידע ולהשתמש בו רק לצורך שלשמו נמסר, בהתאם לחוק הגנת הפרטיות, התשמ"א-1981.</p>
 
 <h2>מי אחראי על המידע</h2>
@@ -175,7 +176,7 @@ TEMPLATE = """<!doctype html>
 <a class="skip" href="#main">דלגו לתוכן הראשי</a>
 <header><div class="wrap">
   <a href="/"><img src="assets/logo-palgitraining.svg" width="932" height="301" alt="PalgiTraining, לדף הבית"></a>
-  {menu_button}
+  <div class="top">{menu_button}</div>
 </div></header>
 {menu_dialog}
 <main id="main"><div class="wrap">

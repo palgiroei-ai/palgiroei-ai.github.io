@@ -34,14 +34,14 @@
     if (a && on) gtag('event', 'whatsapp_click', { page_path: location.pathname });
   });
   var T = en
-    ? { t: 'May I use Google Analytics to see which pages are useful? It uses cookies. The site works the same either way.', y: 'Allow', n: 'No thanks', p: 'Privacy policy (Hebrew)', l: 'Analytics choice' }
-    : { t: 'אפשר להשתמש ב-Google Analytics כדי לראות אילו עמודים עוזרים? זה כולל עוגיות. האתר עובד אותו דבר גם בלי זה.', y: 'מאשרים', n: 'לא תודה', p: 'מדיניות פרטיות', l: 'בחירה לגבי סטטיסטיקה' };
+    ? { t: 'May I use Google Analytics to see which pages are useful? It uses cookies. The site works the same either way.', y: 'Allow', n: 'No thanks', p: 'Privacy policy', u: '/en/privacy/', l: 'Analytics choice' }
+    : { t: 'אפשר להשתמש ב-Google Analytics כדי לראות אילו עמודים עוזרים? זה כולל עוגיות. האתר עובד אותו דבר גם בלי זה.', y: 'מאשרים', n: 'לא תודה', p: 'מדיניות פרטיות', u: '/privacy.html', l: 'בחירה לגבי סטטיסטיקה' };
   var box;
   function ask() {
     if (box) return;
     box = document.createElement('section');
     box.className = 'consent'; box.setAttribute('aria-label', T.l);
-    box.innerHTML = '<p>' + T.t + ' <a href="/privacy.html">' + T.p + '</a></p><div><button type="button" data-v="yes">' + T.y + '</button><button type="button" data-v="no">' + T.n + '</button></div>';
+    box.innerHTML = '<p>' + T.t + ' <a href="' + T.u + '">' + T.p + '</a></p><div><button type="button" data-v="yes">' + T.y + '</button><button type="button" data-v="no">' + T.n + '</button></div>';
     box.addEventListener('click', function (e) {
       var v = e.target.getAttribute && e.target.getAttribute('data-v');
       if (!v) return;
