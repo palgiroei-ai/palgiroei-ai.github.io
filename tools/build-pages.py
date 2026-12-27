@@ -196,27 +196,6 @@ PAGES["climbing-physiotherapy"] = dict(
          ("האם הטיפול מיועד רק למטפסים?", "לא. אני מטפל בפציעות טיפוס ובפציעות ספורט."),
          ("איך קובעים?", "כותבים לי בוואטסאפ, מתארים בקצרה את הבעיה ומתאמים.")])
 
-EN = dict(
-    title="Roei Palgi | Climbing Coach & Physiotherapist in Israel",
-    desc="Roei Palgi is a competition climbing coach and physiotherapist in Israel, head coach of the Wingate Climbing Academy. Competition, online and technique coaching, and physio for climbers.",
-    h1="Climbing coach and physiotherapist in Israel",
-    lead="Professional coaching for climbers, from the first session to international competitions.",
-    body="""
-<p>I'm Roei Palgi, a competition climbing coach, physiotherapist and head coach of the Wingate Climbing Academy. I coach competitive climbers, including members of the Israeli national team, and support them in training, planning and competitions in Israel and abroad.</p>
-<h2>Ways to work together</h2>
-<ul>
-  <li><strong>Competition coaching:</strong> season planning, daily training and on-site support at competitions.</li>
-  <li><strong>Online climbing coaching:</strong> a personal training plan in an app, video feedback and ongoing contact.</li>
-  <li><strong>Technique lessons:</strong> one-on-one sessions on the wall with video analysis, in the Tel Aviv and Netanya area.</li>
-  <li><strong>Physiotherapy for climbers:</strong> assessment, rehab and a gradual return to climbing. Licensed by the Israeli Ministry of Health, no. 10-169471.</li>
-</ul>
-<h2>Experience</h2>
-<ul>
-  <li>10+ years of competition coaching, with more than 70 competitive athletes.</li>
-  <li>40+ international delegations led as head coach.</li>
-  <li>60+ national podiums and 25+ international finals.</li>
-</ul>""")
-
 esc = lambda s: html.escape(s, quote=True)
 def ld(graph):
     return '<script type="application/ld+json">\n' + json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=1) + "\n</script>"
@@ -253,7 +232,7 @@ HEAD = """<!doctype html>
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/favicon-palgi.png">
 <link rel="stylesheet" href="/fonts.css?v=1">
-<link rel="stylesheet" href="/legal.css?v=11">
+<link rel="stylesheet" href="/legal.css?v=12">
 {menu}{ld}
 </head>
 <body class="service">
@@ -274,7 +253,7 @@ EN_PRIVACY = """
 <ul>
 <li><strong>Only with your consent.</strong> Unless you choose "Allow", the tool is not loaded and none of its cookies are set.</li>
 <li><strong>What is collected if you allow it:</strong> pages you visited, length of the visit, how you reached the site, device and browser type, approximate location, and a click on the WhatsApp button (without the message). Cookies with a random identifier, starting with _ga, are stored in your browser.</li>
-<li><strong>Why:</strong> to see which pages are useful and improve the site. Personalised advertising options are off, and I do not try to identify visitors.</li>
+<li><strong>Why:</strong> to see which pages are useful and improve the site. Personalized advertising options are off, and I do not try to identify visitors.</li>
 <li><strong>Where:</strong> Google processes and stores the data, including on servers outside your country, under <a href="https://policies.google.com/privacy?hl=en">Google's privacy policy</a>.</li>
 <li><strong>Withdrawing consent:</strong> you can change your choice at any time. Choosing "No thanks" stops the collection and deletes the tool's cookies from your browser.</li>
 </ul>
@@ -298,7 +277,9 @@ EN_PRIVACY = """
 <h2>Security and changes</h2>
 <p>I keep information in protected accounts and give access only to those who need it for the service. If this policy changes, the updated version will appear here with its date.</p>
 """
-HREFLANG = ''.join(f'\n<link rel="alternate" hreflang="{l}" href="{SITE}{u}">' for l, u in (("he", "/"), ("en", "/en/"), ("x-default", "/")))
+def alt(he, en):   # the two language versions of one page; other languages get English
+    return "".join(f'\n<link rel="alternate" hreflang="{l}" href="{SITE}{u}">' for l, u in (("he", he), ("en", en), ("x-default", en)))
+HREFLANG = alt("/", "/en/")
 
 def write(path, text):
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
@@ -306,6 +287,7 @@ def write(path, text):
 
 for slug, p in PAGES.items():
     url = f"{SITE}/{slug}/"
+    en = "/en/online-coaching/" if slug == "online-coaching" else "/en/"
     graph = [
         {"@type": "Service", "@id": url + "#service", "name": p["h1"], "description": p["desc"], "url": url, "image": f"{SITE}/assets/{p['img']}",
          "provider": {"@id": SITE + "/#business"}, "areaServed": BUSINESS["areaServed"]},
@@ -321,12 +303,12 @@ for slug, p in PAGES.items():
     # photo_in_body: the page places its photo itself
     photo = "" if p.get("photo_in_body") else f'<figure><img src="/assets/{p["img"]}" width="{p["w"]}" height="{p["h"]}" alt="{p["alt"]}">{credit}</figure>'
     faq = "\n".join(f"<div><h3>{q}</h3>\n<p>{a}</p></div>" for q, a in p["faq"])
-    write(f"{slug}/index.html", HEAD.format(menu=menu.HEAD + "\n", lang="he", dir="rtl", title=esc(p["title"]), desc=esc(p["desc"]), url=url, alt="", ld=ld(graph)) + f"""<a class="skip" href="#main">דלגו לתוכן הראשי</a>
+    write(f"{slug}/index.html", HEAD.format(menu=menu.HEAD + "\n", lang="he", dir="rtl", title=esc(p["title"]), desc=esc(p["desc"]), url=url, alt=alt(f"/{slug}/", en) if slug == "online-coaching" else "", ld=ld(graph)) + f"""<a class="skip" href="#main">דלגו לתוכן הראשי</a>
 <header><div class="wrap">
   <a href="/"><img src="/assets/logo-palgitraining.svg" width="932" height="301" alt="PalgiTraining, לדף הבית"></a>
-  <div class="top"><a class="cta cta--sm" href="{WA}">דברו איתי</a>{menu.BUTTON}</div>
+  <div class="top"><a class="cta cta--sm" href="{WA}">דברו איתי</a>{menu.button(en)}</div>
 </div></header>
-{menu.DIALOG}
+{menu.dialog(en)}
 <main id="main"><div class="wrap">
 <div class="intro{"" if photo else " intro--solo"}"><div>
 <h1>{p["h1"]}</h1>
@@ -373,12 +355,13 @@ FOOT = """<footer>
 </body>
 </html>
 """
-TOP = f"""<a class="skip" href="#main">דלגו לתוכן הראשי</a>
+def top(en):
+    return f"""<a class="skip" href="#main">דלגו לתוכן הראשי</a>
 <header><div class="wrap">
   <a href="/"><img src="/assets/logo-palgitraining.svg" width="932" height="301" alt="PalgiTraining, לדף הבית"></a>
-  <div class="top"><a class="cta cta--sm" href="{WA}">דברו איתי</a>{menu.BUTTON}</div>
+  <div class="top"><a class="cta cta--sm" href="{WA}">דברו איתי</a>{menu.button(en)}</div>
 </div></header>
-{menu.DIALOG}
+{menu.dialog(en)}
 <main id="main" class="art"><div class="wrap">
 """
 BIZ_SHORT = {k: v for k, v in BUSINESS.items() if k != "hasOfferCatalog"}
@@ -394,7 +377,7 @@ for slug, a in ARTICLES.items():
     svc = PAGES[a["service"]]
     # The message names the article, so Roei can see which one brought the enquiry.
     wa = WA.split("?")[0] + "?text=" + urllib.parse.quote(f'היי רועי, קראתי את המאמר "{a["h1"]}" ורציתי לשאול')
-    write(f"articles/{slug}/index.html", HEAD.format(menu=menu.HEAD + "\n", lang="he", dir="rtl", title=esc(a["title"]), desc=esc(a["desc"]), url=url, alt="", ld=ld(graph)) + TOP + f"""<h1>{a["h1"]}</h1>
+    write(f"articles/{slug}/index.html", HEAD.format(menu=menu.HEAD + "\n", lang="he", dir="rtl", title=esc(a["title"]), desc=esc(a["desc"]), url=url, alt=alt(f"/articles/{slug}/", f"/en/articles/{slug}/"), ld=ld(graph)) + top(f"/en/articles/{slug}/") + f"""<h1>{a["h1"]}</h1>
 <p class="lead">{a["lead"]}</p>
 <p class="note">מאת <a href="/">רועי פלגי</a>, מאמן טיפוס תחרותי ופיזיותרפיסט</p>
 {a["body"].strip()}
@@ -417,67 +400,21 @@ for slug, a in ARTICLES.items():
 url = SITE + "/articles/"
 items = '<ul class="rows">\n' + "\n".join(f'<li><a href="/articles/{s}/"><h2>{a["h1"]}</h2><span>{a["lead"]}</span></a></li>' for s, a in ARTICLES.items()) + "\n</ul>"
 write("articles/index.html", HEAD.format(menu=menu.HEAD + "\n", lang="he", dir="rtl", title="מאמרים על אימון טיפוס, פציעות ותחרויות | רועי פלגי",
-      desc="מאמרים מאת רועי פלגי, מאמן טיפוס ופיזיותרפיסט: אימון אצבעות, פציעות טיפוס, הכנה לתחרויות ועוד.", url=url, alt="", ld=ld([BIZ_SHORT, PERSON])) + TOP + f"""<h1>מאמרים</h1>
+      desc="מאמרים מאת רועי פלגי, מאמן טיפוס ופיזיותרפיסט: אימון אצבעות, פציעות טיפוס, הכנה לתחרויות ועוד.", url=url, alt=alt("/articles/", "/en/articles/"), ld=ld([BIZ_SHORT, PERSON])) + top("/en/articles/") + f"""<h1>מאמרים</h1>
 <p class="lead">אימון, פציעות ותחרויות, בגובה העיניים.</p>
 {items}
 </div></main>
 """ + FOOT)
 
-url = SITE + "/en/"
-write("en/index.html", HEAD.format(menu='<link rel="stylesheet" href="/menu.css?v=3">\n<script src="/consent.js?v=1" defer></script>', lang="en", dir="ltr", title=esc(EN["title"]), desc=esc(EN["desc"]), url=url, alt=HREFLANG,
-      ld=ld([{k: v for k, v in BUSINESS.items() if k != "hasOfferCatalog"}, PERSON])) + f"""<a class="skip" href="#main">Skip to main content</a>
-<header><div class="wrap">
-  <a href="/en/"><img src="/assets/logo-palgitraining.svg" width="932" height="301" alt="PalgiTraining"></a>
-  <div class="top"><a class="lang-btn" href="/" lang="he" hreflang="he" dir="rtl">עברית</a><a class="cta cta--sm" href="{WA}">WhatsApp</a></div>
-</div></header>
-<main id="main"><div class="wrap">
-<h1>{EN["h1"]}</h1>
-<p class="lead">{EN["lead"]}</p>
-<p><a class="cta" href="{WA}">Message me on WhatsApp</a></p>
-<figure><img src="/assets/svc-comp.webp" width="1000" height="666" alt="Roei and a climber reviewing an attempt on a phone at an international competition"></figure>
-{EN["body"].strip()}
-<div class="box">
-  <p><strong>Start with an intro call.</strong> Write to me and we'll work out what fits you.</p>
-  <p><a class="cta" href="{WA}">Message me on WhatsApp</a></p>
-  <p><a href="{WA}">WhatsApp</a> · <a href="tel:+972507721477">+972-50-772-1477</a> · <a href="mailto:palgitraining@gmail.com">palgitraining@gmail.com</a> · <a href="https://www.instagram.com/palgi.roei/">Instagram</a></p>
-</div>
-</div></main>
-<footer>
-  <p>© Roei Palgi · PalgiTraining · Tel Aviv, Israel</p>
-  <nav aria-label="Legal">
-    <a href="/accessibility.html" hreflang="he">Accessibility (Hebrew)</a>
-    <a href="/en/privacy/">Privacy policy</a>
-    <a href="/terms.html" hreflang="he">Terms (Hebrew)</a>
-  </nav>
-</footer>
-</body>
-</html>
-""")
-
-url = SITE + "/en/privacy/"
-write("en/privacy/index.html", HEAD.format(menu='<link rel="stylesheet" href="/menu.css?v=3">\n<script src="/consent.js?v=1" defer></script>', lang="en", dir="ltr", title="Privacy policy · PalgiTraining",
-      desc="What information palgitraining.com collects, why, and your rights.", url=url, alt="", ld="") + f"""<a class="skip" href="#main">Skip to main content</a>
-<header><div class="wrap">
-  <a href="/en/"><img src="/assets/logo-palgitraining.svg" width="932" height="301" alt="PalgiTraining, home"></a>
-  <div class="top"><a class="lang-btn" href="/privacy.html" lang="he" hreflang="he" dir="rtl">עברית</a></div>
-</div></header>
-<main id="main"><div class="wrap">
-{EN_PRIVACY.strip()}
-</div></main>
-<footer>
-  <p>© Roei Palgi · PalgiTraining · Tel Aviv, Israel</p>
-  <nav aria-label="Site"><a href="/en/">Home</a></nav>
-</footer>
-</body>
-</html>
-""")
+import english
+EN_URLS = english.build(write, HEAD, ld, esc, alt, SITE, WA, BUSINESS, PERSON, ARTICLES, EN_PRIVACY, TODAY)
 
 # home page: the block between the markers is regenerated
 home = open("index.html").read()
 block = "<!-- seo:start (tools/build-pages.py) -->\n" + f'<link rel="canonical" href="{SITE}/">' + HREFLANG + "\n" + ld([WEBSITE, BUSINESS, PERSON]) + "\n<!-- seo:end -->"
 new, n = re.subn(r"<!-- seo:start.*?<!-- seo:end -->", lambda m: block, home, flags=re.S)
 assert n == 1, "seo markers missing in index.html"
-new, n = re.subn(r"<!-- menu:start.*?<!-- menu:end -->", lambda m: "<!-- menu:start (tools/menu.py) -->\n" + menu.DIALOG + "\n<!-- menu:end -->", new, flags=re.S)
+new, n = re.subn(r"<!-- menu:start.*?<!-- menu:end -->", lambda m: "<!-- menu:start (tools/menu.py) -->\n" + menu.dialog() + "\n<!-- menu:end -->", new, flags=re.S)
 assert n == 1, "menu markers missing in index.html"
 rows = "\n".join(f'''      <li><a class="read__row" href="/articles/{s}/">
         <span class="read__topic">{topic}</span>
@@ -499,7 +436,7 @@ new, n = re.subn(r"<!-- articles:start.*?<!-- articles:end -->", lambda m: secti
 assert n == 1, "articles markers missing in index.html"
 write("index.html", new)
 
-urls = ["/"] + [f"/{s}/" for s in PAGES] + ["/articles/"] + [f"/articles/{s}/" for s in ARTICLES] + ["/en/", "/en/privacy/", "/accessibility.html", "/privacy.html", "/terms.html"]
+urls = ["/"] + [f"/{s}/" for s in PAGES] + ["/articles/"] + [f"/articles/{s}/" for s in ARTICLES] + EN_URLS + ["/accessibility.html", "/privacy.html", "/terms.html"]
 write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
       "".join(f"  <url><loc>{SITE}{u}</loc>" + (f"<lastmod>{TODAY}</lastmod>" if not u.endswith(".html") else "") + "</url>\n" for u in urls) + "</urlset>\n")
 write("robots.txt", f"# Open to all crawlers, including search and AI assistants.\nUser-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")

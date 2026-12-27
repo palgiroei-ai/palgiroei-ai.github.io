@@ -34,5 +34,7 @@ html:has(.menu[open]) { overflow: hidden; }
   .lang-btn { min-width: 2.5rem; height: 2.5rem; padding: 0 0.45rem; font-size: 0.875rem; }
   header .top { gap: 0.5rem; }
 }
-@media (max-width: 379px) { header.bar .bar__mark img, body.service header img { width: 6.25rem; } header .top, header.bar .bar__end { gap: 0.35rem; } }
-@media (max-width: 349px) { header .lang-btn[lang="en"] { display: none; } }   /* no room; the menu has the same link */
+@media (max-width: 379px) { header.bar .bar__mark img, body.service header img { width: 6.25rem; } header .top, header.bar .bar__end { gap: 0.35rem; } [dir="ltr"] .service .cta--sm { padding: 0 1.25rem; } }
+@media (max-width: 349px) { header .lang-btn { display: none; } }   /* no room; the menu has the same link */
+/* English pages: the button sits on the right, so the panel opens from the right */
+@media (min-width: 861px) { [dir="ltr"] .menu { inset: 0 0 0 auto; } }

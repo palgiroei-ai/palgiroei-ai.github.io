@@ -11,6 +11,6 @@
   menu.querySelectorAll('.menu__main a').forEach(function (a) {
     var to = a.getAttribute('href');
     if (to === here) a.setAttribute('aria-current', 'page');
-    else if (to !== '/' && here.indexOf(to) === 0) a.setAttribute('aria-current', 'true');
+    else if (to !== '/' && to !== '/en/' && here.indexOf(to) === 0) a.setAttribute('aria-current', 'true');
   });
 })();

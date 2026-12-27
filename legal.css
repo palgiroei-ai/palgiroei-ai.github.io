@@ -163,3 +163,15 @@ footer a { color: var(--ink); }
 @media (max-width: 760px) { .intro, .cards--even { grid-template-columns: 1fr; } .nums { grid-template-columns: 1fr 1fr; } }
 
 .consent-open { min-height: 2.75rem; padding: 0.5rem 1.2rem; border: 1px solid #2a1a45; border-radius: 6px; background: #fff; color: #2a1a45; font: inherit; font-weight: 700; cursor: pointer; }
+/* English pages (left to right) */
+[dir="ltr"] .skip { right: auto; left: 0.75rem; }
+[dir="ltr"] .wall .q { border-radius: 4px 14px 14px 14px; }
+[dir="ltr"] .ticks li { padding: 0.9rem 0 0.9rem 2.25rem; }
+[dir="ltr"] .ticks li::before { right: auto; left: 0.35rem; }
+[dir="ltr"] .steps li { padding: 0.4rem 0 0 3.75rem; }
+[dir="ltr"] .steps li::before { right: auto; left: 0; }
+[dir="ltr"] .nums strong { text-align: left; }
+.rows li > strong:first-child { display: block; padding-top: 1.1rem; font-size: 1.125rem; }
+.rows li > strong + span { padding: 0.2rem 0 1.1rem; }
+[dir="ltr"] .rows h3 { margin-top: 0; }
+@media (max-width: 480px) { [dir="ltr"] .service .cta:not(.cta--sm), [dir="ltr"].service .cta:not(.cta--sm) { padding-inline: 1.9rem; white-space: nowrap; } }

@@ -167,9 +167,9 @@ TEMPLATE = """<!doctype html>
 <title>{title} · PalgiTraining</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="https://palgitraining.com/{name}.html">
-<link rel="icon" href="assets/favicon-palgi.png">
+{alt}<link rel="icon" href="assets/favicon-palgi.png">
 <link rel="stylesheet" href="fonts.css?v=1">
-<link rel="stylesheet" href="legal.css?v=11">
+<link rel="stylesheet" href="legal.css?v=12">
 {menu_head}
 </head>
 <body>
@@ -195,8 +195,9 @@ TEMPLATE = """<!doctype html>
 </body>
 </html>
 """
+ALT = "".join(f'<link rel="alternate" hreflang="{l}" href="https://palgitraining.com{u}">\n' for l, u in (("he", "/privacy.html"), ("en", "/en/privacy/"), ("x-default", "/en/privacy/")))
 for name, (title, desc, body) in PAGES.items():
-    html = TEMPLATE.format(menu_head=menu.HEAD, menu_button=menu.BUTTON, menu_dialog=menu.DIALOG, name=name, title=title, desc=desc, updated="27 בדצמבר 2026" if name == "privacy" else UPDATED, body=body.strip())
+    html = TEMPLATE.format(alt=ALT if name == "privacy" else "", menu_head=menu.HEAD, menu_button=menu.button("/en/privacy/" if name == "privacy" else "/en/"), menu_dialog=menu.dialog("/en/privacy/" if name == "privacy" else "/en/"), name=name, title=title, desc=desc, updated="27 בדצמבר 2026" if name == "privacy" else UPDATED, body=body.strip())
     # mark the current page in the footer
     html = html.replace(f'<a href="{name}.html">', f'<a href="{name}.html" aria-current="page">')
     open(f"{name}.html", "w").write(html)
