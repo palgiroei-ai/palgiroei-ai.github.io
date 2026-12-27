@@ -1,7 +1,7 @@
 /* Google Analytics, only after the visitor agrees. Until then nothing is loaded from Google and no cookie is set.
    GA_ID empty = the whole thing is off (no banner). */
 (function () {
-  var GA_ID = '', KEY = 'palgi-analytics', en = document.documentElement.lang === 'en';
+  var GA_ID = 'G-32JJ69DRZW', KEY = 'palgi-analytics', en = document.documentElement.lang === 'en';
   var local = /^(localhost|127\.|192\.168\.|10\.)/.test(location.hostname);   // previews: show the banner, never send data
   if (!GA_ID && !local) return;
   function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
