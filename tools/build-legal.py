@@ -58,9 +58,19 @@ PAGES["privacy"] = ("מדיניות פרטיות", "מדיניות הפרטיו�
 
 <h2>מה האתר אוסף</h2>
 <ul>
-  <li><strong>אין באתר טפסים, אין עוגיות (cookies), ואין כלי מעקב, סטטיסטיקה או פרסום.</strong> הגופנים והתמונות נטענים מהאתר עצמו ולא מצד שלישי.</li>
+  <li><strong>אין באתר טפסים ואין כלי פרסום.</strong> הגופנים והתמונות נטענים מהאתר עצמו ולא מצד שלישי.</li>
+  <li><strong>סטטיסטיקה, רק אם אישרתם:</strong> האתר משתמש ב-Google Analytics כדי להבין אילו עמודים עוזרים. בלי אישור שלכם הכלי לא נטען ולא נשמרות עוגיות שלו.</li>
   <li>האתר מאוחסן ב-GitHub Pages (חברת GitHub, בבעלות Microsoft). כמו כל שרת אינטרנט, שרתי האחסון רושמים נתונים טכניים בסיסיים (כמו כתובת IP וסוג הדפדפן) לצורכי אבטחה ותפעול. אין לי גישה לנתונים אלה ואני לא משתמש בהם.</li>
 </ul>
+
+<h2>Google Analytics ועוגיות</h2>
+<ul>
+  <li><strong>מה נאסף אם אישרתם:</strong> העמודים שביקרתם בהם, משך הביקור, מאיפה הגעתם לאתר, סוג המכשיר והדפדפן, אזור משוער, ולחיצה על כפתור הוואטסאפ (בלי תוכן ההודעה). הכלי שומר בדפדפן עוגיות עם מזהה אקראי, שמתחילות ב-‎_ga.</li>
+  <li><strong>למה:</strong> כדי לראות אילו עמודים ומאמרים מועילים ולשפר את האתר. האפשרויות של פרסום מותאם אישית כבויות, ואני לא מנסה לזהות מי ביקר באתר.</li>
+  <li><strong>איפה:</strong> המידע מעובד ונשמר אצל Google, גם בשרתים מחוץ לישראל, לפי <a href="https://policies.google.com/privacy?hl=iw">מדיניות הפרטיות של Google</a>.</li>
+  <li><strong>הבחירה שלכם</strong> נשמרת בדפדפן, ואפשר לשנות אותה בכל רגע. אם תבחרו "לא תודה", האיסוף ייפסק והעוגיות של הכלי יימחקו מהדפדפן.</li>
+</ul>
+<p><button type="button" class="consent-open" data-consent-open hidden>שינוי הבחירה לגבי סטטיסטיקה</button></p>
 
 <h2>כשאתם פונים אליי</h2>
 <p>אם תפנו אליי בוואטסאפ, במייל, בטלפון או באינסטגרם, אקבל את מה שתבחרו לשלוח: שם, מספר טלפון או כתובת מייל ותוכן ההודעה, לפעמים גם מידע על אימונים או על פציעה.</p>
@@ -158,7 +168,7 @@ TEMPLATE = """<!doctype html>
 <link rel="canonical" href="https://palgitraining.com/{name}.html">
 <link rel="icon" href="assets/favicon-palgi.png">
 <link rel="stylesheet" href="fonts.css?v=1">
-<link rel="stylesheet" href="legal.css?v=10">
+<link rel="stylesheet" href="legal.css?v=11">
 {menu_head}
 </head>
 <body>
@@ -185,7 +195,7 @@ TEMPLATE = """<!doctype html>
 </html>
 """
 for name, (title, desc, body) in PAGES.items():
-    html = TEMPLATE.format(menu_head=menu.HEAD, menu_button=menu.BUTTON, menu_dialog=menu.DIALOG, name=name, title=title, desc=desc, updated=UPDATED, body=body.strip())
+    html = TEMPLATE.format(menu_head=menu.HEAD, menu_button=menu.BUTTON, menu_dialog=menu.DIALOG, name=name, title=title, desc=desc, updated="27 בדצמבר 2026" if name == "privacy" else UPDATED, body=body.strip())
     # mark the current page in the footer
     html = html.replace(f'<a href="{name}.html">', f'<a href="{name}.html" aria-current="page">')
     open(f"{name}.html", "w").write(html)

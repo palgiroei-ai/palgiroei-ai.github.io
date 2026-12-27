@@ -1,5 +1,5 @@
 """The site menu, shared by the home page, the generated pages and the legal pages."""
-HEAD = '<link rel="stylesheet" href="/menu.css?v=2">\n<script src="/menu.js?v=1" defer></script>'
+HEAD = '<link rel="stylesheet" href="/menu.css?v=2">\n<script src="/menu.js?v=1" defer></script>\n<script src="/consent.js?v=1" defer></script>'
 BUTTON = ('<button class="menu-btn" type="button" aria-haspopup="dialog" aria-controls="site-menu" aria-label="תפריט">'
           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>')
 LINKS = [("/", "דף הבית"), ("/online-coaching/", "אימון מרחוק"), ("/climbing-coach/", "אימון תחרותי"),

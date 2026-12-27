@@ -161,3 +161,5 @@ footer a { color: var(--ink); }
 .say { font-size: clamp(1.2rem, 1.1rem + 0.5vw, 1.5rem); font-weight: 500; line-height: 1.5; max-width: 40rem; margin: 1rem 0 0; }
 .lic { margin-top: 2.5rem; padding: 1.1rem 1.25rem; border-radius: 14px; background: #fff; border: 1px solid var(--hair); }
 @media (max-width: 760px) { .intro, .cards--even { grid-template-columns: 1fr; } .nums { grid-template-columns: 1fr 1fr; } }
+
+.consent-open { min-height: 2.75rem; padding: 0.5rem 1.2rem; border: 1px solid #2a1a45; border-radius: 6px; background: #fff; color: #2a1a45; font: inherit; font-weight: 700; cursor: pointer; }

@@ -253,7 +253,7 @@ HEAD = """<!doctype html>
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/favicon-palgi.png">
 <link rel="stylesheet" href="/fonts.css?v=1">
-<link rel="stylesheet" href="/legal.css?v=10">
+<link rel="stylesheet" href="/legal.css?v=11">
 {menu}{ld}
 </head>
 <body class="service">
@@ -384,7 +384,7 @@ write("articles/index.html", HEAD.format(menu=menu.HEAD + "\n", lang="he", dir="
 """ + FOOT)
 
 url = SITE + "/en/"
-write("en/index.html", HEAD.format(menu="", lang="en", dir="ltr", title=esc(EN["title"]), desc=esc(EN["desc"]), url=url, alt=HREFLANG,
+write("en/index.html", HEAD.format(menu='<script src="/consent.js?v=1" defer></script>', lang="en", dir="ltr", title=esc(EN["title"]), desc=esc(EN["desc"]), url=url, alt=HREFLANG,
       ld=ld([{k: v for k, v in BUSINESS.items() if k != "hasOfferCatalog"}, PERSON])) + f"""<a class="skip" href="#main">Skip to main content</a>
 <header><div class="wrap">
   <a href="/en/"><img src="/assets/logo-palgitraining.svg" width="932" height="301" alt="PalgiTraining"></a>
