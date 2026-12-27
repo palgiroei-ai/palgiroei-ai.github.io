@@ -98,7 +98,7 @@ PAGES["online-coaching"] = dict(
 </ul>
 </section>
 <h2>מה כותבים לי</h2>
-<p class="note">מתוך הודעות שקיבלתי לאורך השנים, במילים המקוריות ובלי שמות. חלקן קוצרו.</p>
+<p class="note">מתוך הודעות שקיבלתי לאורך השנים, במילים המקוריות. חלקן קוצרו.</p>
 <figure class="big"><blockquote>חייב להתלהב על עצמי קצת, <bdi dir="ltr">7a</bdi> ל־<bdi dir="ltr">7c+</bdi> בשנה. חייב לומר תודה על הכל... לא היה קורה בלעדיך.</blockquote><figcaption>מתאמן אחרי שנה של תוכניות ואימונים אישיים</figcaption></figure>
 <h3 id="fb-progress">התקדמות על הקיר</h3>
 <ul class="wall" tabindex="0" role="list" aria-labelledby="fb-progress">
