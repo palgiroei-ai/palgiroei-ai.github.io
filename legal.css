@@ -175,3 +175,5 @@ footer a { color: var(--ink); }
 .rows li > strong + span { padding: 0.2rem 0 1.1rem; }
 [dir="ltr"] .rows h3 { margin-top: 0; }
 @media (max-width: 480px) { [dir="ltr"] .service .cta:not(.cta--sm), [dir="ltr"].service .cta:not(.cta--sm) { padding-inline: 1.9rem; white-space: nowrap; } }
+
+.band--dark p,.band--dark li,.band--dark li a{color:#f5f1ea}

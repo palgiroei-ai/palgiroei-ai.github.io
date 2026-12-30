@@ -169,7 +169,7 @@ TEMPLATE = """<!doctype html>
 <link rel="canonical" href="https://palgitraining.com/{name}.html">
 {alt}<link rel="icon" href="assets/favicon-palgi.png">
 <link rel="stylesheet" href="fonts.css?v=1">
-<link rel="stylesheet" href="legal.css?v=12">
+<link rel="stylesheet" href="legal.css?v=13">
 {menu_head}
 </head>
 <body>

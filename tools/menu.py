@@ -9,7 +9,7 @@ def button(en="/en/"):      # Hebrew top bar; en = the matching English page
 def button_en(he="/"):      # English top bar; he = the matching Hebrew page
     return _lang(he, False) + "\n          " + _burger("Menu")
 LINKS = [("/", "דף הבית"), ("/online-coaching/", "אימון מרחוק"), ("/climbing-coach/", "אימון תחרותי"),
-         ("/climbing-technique/", "שיעורי טכניקה"), ("/climbing-physiotherapy/", "פיזיותרפיה"), ("/articles/", "מאמרים")]
+         ("/climbing-technique/", "שיעורי טכניקה"), ("/climbing-physiotherapy/", "פיזיותרפיה"), ("/climbing-for-kids/", "להורים"), ("/articles/", "מאמרים")]
 _main = "\n".join(f'      <li><a href="{u}">{t}</a></li>' for u, t in LINKS)
 def dialog(en="/en/"):
     return f'''<dialog class="menu" id="site-menu" aria-label="תפריט האתר">
