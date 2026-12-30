@@ -147,7 +147,7 @@ HOME = dict(
 </section>
 <figure class="big"><blockquote>I have to brag a little, 7a to 7c+ in a year. Thank you for everything... it wouldn't have happened without you.</blockquote><figcaption>A climber after a year of plans and one-on-one sessions. Translated from Hebrew.</figcaption></figure>""")
 
-ORDER = [("youth-finger-pain"), ("finger-pain-climbing"), ("finger-strength-training"), ("train-dont-test-fingers"), ("mri-findings-without-pain"), ("finger-pain-not-pulley"), ("shoulder-pain-climbing"), ("feet-cutting-overhang")]
+ORDER = [("youth-finger-pain"), ("finger-pain-climbing"), ("finger-strength-training"), ("train-dont-test-fingers"), ("mri-findings-without-pain"), ("finger-pain-not-pulley"), ("climbers-elbow"), ("shoulder-pain-climbing"), ("feet-cutting-overhang")]
 
 FOOT = """<footer>
   <p>© Roei Palgi · PalgiTraining · Tel Aviv, Israel</p>

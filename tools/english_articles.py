@@ -381,3 +381,79 @@ SOURCE_TITLES = {
     "arthro.2014.11.042": "Prevalence of Femoroacetabular Impingement Imaging Findings in Asymptomatic Volunteers: A Systematic Review (2015)",
     "bjsports-2018-099257": "Prevalence of knee osteoarthritis features on MRI in asymptomatic uninjured adults: systematic review (BJSM, 2019)",
 }
+
+EN_ARTICLES["climbers-elbow"] = dict(
+    cta="Elbow pain is limiting your climbing? Tell me where it hurts and when.",
+    title="Climber's Elbow: Why It Hurts and How to Get Back | Roei Palgi",
+    desc="Elbow pain from climbing: inner, outer or front of the elbow, why it isn't quite inflammation, why rest alone often isn't enough, and how to build load and return to the wall.",
+    h1="Climber's elbow: why it hurts, and how to get back to climbing",
+    lead="Elbow pain often starts small: a little in the warm-up, a little after the session. You rest for two weeks, come back, and there it is again. In most cases the tendon needs load that suits it right now, not just rest.",
+    body="""
+<h2>Where does it hurt?</h2>
+<ul>
+  <li><strong>On the inside:</strong> the most common spot in climbers. This is where the tendons of the muscles that close the fingers and flex the wrist attach. Also known as golfer's elbow.</li>
+  <li><strong>On the outside:</strong> the tendons of the muscles that extend the wrist and stabilize it while you grip. Also known as tennis elbow.</li>
+  <li><strong>At the front:</strong> the muscles that bend the elbow, for example in lock-offs and underclings. Injuries to the deep muscle there, the brachialis, are rare outside climbing.</li>
+</ul>
+<p>In an international survey of climbers, about one in five of those who had been injured named the elbow.</p>
+<h2>Is it inflammation?</h2>
+<p>Many people arrive with the word "tendonitis", an inflamed tendon. The accepted term today is <strong>tendinopathy</strong>: a painful tendon that struggles to handle load. This is more than a change of name. If you think "inflammation", you wait for it to pass. If you think "the tendon isn't ready for this load", you start preparing it.</p>
+<h2>Why rest alone often isn't enough</h2>
+<p>Rest calms the pain, but it doesn't prepare the tendon for climbing. If you return after a break to the same volume and intensity, the pain may come back.</p>
+<p>You don't have to stop everything either. In a study of 38 people with Achilles tendon pain, half kept running and jumping while monitoring their pain, and half stopped for six weeks. Both groups did the same exercises and improved at a similar rate. This was tested on the Achilles, not the elbow, but it fits my approach: take out what makes it worse, and keep what the elbow tolerates well.</p>
+<h2>What research says about exercise</h2>
+<ul>
+  <li><strong>Exercise helps, but it isn't magic.</strong> In an analysis of 30 trials on tennis elbow, exercise did better than other treatments. The difference was small and the certainty of the evidence was low.</li>
+  <li><strong>Real load, and not every day.</strong> In an analysis of 110 studies on several tendons, including the elbow, exercise with added weight and exercise done less than daily were linked, on average, to greater improvement.</li>
+  <li><strong>It takes time, and it usually improves.</strong> With tennis elbow, about 90% of people were much better within a year even without treatment.</li>
+</ul>
+<p>Most of these studies looked at the outside of the elbow and at people who don't climb. There is much less on the inside, which is the common one for us. So the plan is adjusted to how your elbow responds.</p>
+<h2>How I build the return</h2>
+<p>This order comes from my own experience, and you progress by response, not by date:</p>
+<ol>
+  <li><strong>Calm it down:</strong> for a short time, reduce whatever hurts most, and keep climbing easily if that is tolerable.</li>
+  <li><strong>Isometric holds:</strong> hold a weight without moving, with the wrist or fingers, at a load the elbow tolerates.</li>
+  <li><strong>Slow strength:</strong> wrist curls and extensions, forearm rotation and pulling, done slowly with weight that increases gradually.</li>
+  <li><strong>Climbing load:</strong> smaller holds, steeper walls, lock-offs and hangboarding, one thing at a time.</li>
+  <li><strong>Last:</strong> dynamic moves, campusing and one-arm hangs.</li>
+</ol>
+<p><strong>How do you know the load is right?</strong> Mild pain during exercise can be fine, as long as it doesn't climb from set to set and is back to its usual level by the next day. If it hurts more the next day, go back one step.</p>
+<h2>How to climb during rehab</h2>
+<p>The goal is to keep climbing without irritating the elbow every session:</p>
+<ul>
+  <li><strong>Choose easier climbs,</strong> ones you can finish without fighting for every hold.</li>
+  <li><strong>Skip what hurts for now.</strong> For many people that means hard lock-offs, underclings or small holds on steep walls.</li>
+  <li><strong>Shorten the session</strong> and stop before your forearms are done.</li>
+  <li><strong>Bring back one thing at a time.</strong> For example, steep walls first, and small holds only once that feels good.</li>
+</ul>
+<h2>What about a cortisone injection?</h2>
+<p>For tennis elbow it helps in the first weeks, but the longer-term results are worse. In one study, after a year 83% of those who had cortisone had recovered or were much better, compared with 96% of those who had a placebo injection, and the pain came back in more of them. It's a decision to make with a doctor, and worth knowing this number first.</p>
+<h2>Lowering the chance it comes back</h2>
+<p>In a study of 84 student climbers, a group that did a strength program 3–4 times a week for a year had fewer elbow injuries: 0.5 versus 1.8 per 1,000 training sessions or competitions. It is one small study of young men only, but the direction is encouraging. In practice: keep up the strength work after the pain is gone, and increase volume and intensity gradually.</p>
+<h2>When to get checked</h2>
+<ul>
+  <li>Numbness or tingling in the ring and little fingers, or a weak hand. This can be a nerve rather than a tendon. There are reports of climbers misdiagnosed with tendon pain when the problem was the ulnar nerve.</li>
+  <li>A "pop" or sudden sharp pain, especially with bruising, swelling or loss of strength.</li>
+  <li>An elbow that locks, or that you can't fully straighten or bend.</li>
+  <li>A swollen, hot, red elbow, or pain together with a fever. Get this checked the same day.</li>
+  <li>Elbow pain in children and teenagers.</li>
+  <li>Pain that doesn't improve after a few weeks of reduced load and exercise.</li>
+</ul>""",
+    faq=[("Can I keep climbing with elbow pain?", "Often yes, at a lower load. If the pain rises during the session or is worse the next day, it was too much."),
+         ("How long does it take?", "Usually weeks to months. So measure progress by what the elbow can do, not from day to day."),
+         ("Does an elbow strap help?", "Some people find it eases pain during activity. It doesn't replace building strength."),
+         ("Do I need an ultrasound or MRI?", "In most cases you start with an examination and exercise. Imaging is considered after an injury, when a tear or another problem is suspected, or when there is no improvement.")],
+    sources=["https://doi.org/10.1249/jsr.0000000000001036", "https://doi.org/10.1136/bmjsem-2024-001972", "https://doi.org/10.1136/bjsports-2019-100885", "https://doi.org/10.1177/0363546506298279", "https://doi.org/10.1136/bjsports-2020-102525", "https://doi.org/10.1136/bjsports-2022-105754", "https://doi.org/10.1097/corr.0000000000002058", "https://doi.org/10.1001/jama.2013.129", "https://doi.org/10.3389/fspor.2023.1269870", "https://doi.org/10.1249/jsr.0000000000001199"])
+EN_ARTICLES["climbers-elbow"]["published"] = "2026-12-30"
+SOURCE_TITLES.update({
+    "jsr.0000000000001036": "A Guide to Indoor Rock Climbing Injuries (2023)",
+    "bmjsem-2024-001972": "Painfully ignorant? Impact of gender and aim of training on injuries in climbing (2024)",
+    "bjsports-2019-100885": "ICON 2019: International Scientific Tendinopathy Symposium Consensus: Clinical Terminology (2020)",
+    "0363546506298279": "Continued Sports Activity, Using a Pain-Monitoring Model, during Rehabilitation in Patients with Achilles Tendinopathy (2007)",
+    "bjsports-2020-102525": "Exercise interventions in lateral elbow tendinopathy: a systematic review and meta-analysis of 2123 subjects in 30 trials (2021)",
+    "bjsports-2022-105754": "Effect of resistance exercise dose components for tendinopathy management: a systematic review with meta-analysis (2023)",
+    "corr.0000000000002058": "Persistent Tennis Elbow Symptoms Have Little Prognostic Value: A Systematic Review and Meta-analysis (2022)",
+    "jama.2013.129": "Effect of Corticosteroid Injection, Physiotherapy, or Both in Unilateral Lateral Epicondylalgia (2013)",
+    "fspor.2023.1269870": "Risk factors and injury prevention strategies for overuse injuries in adult climbers: a systematic review (2023)",
+    "jsr.0000000000001199": "More Than Just Another Elbow Tendinopathy: misdiagnosed ulnar nerve compression in climbing (2024)",
+})
