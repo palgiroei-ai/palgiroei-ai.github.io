@@ -7,7 +7,7 @@ EN_ARTICLES["finger-pain-climbing"] = dict(
     title="Finger Pain From Climbing: Pulley Injuries and What to Do | Roei Palgi",
     desc="Finger pain after climbing or bouldering? How to recognize a pulley injury, when to get it checked, what gradual rehab looks like, and why teenagers need extra care.",
     h1="Finger pain from climbing: what it is and what to do",
-    lead="Fingers are among the most commonly injured areas in climbing. Most people get back on the wall without surgery, if they stop in time and load gradually.",
+    lead="Your foot slipped, your finger caught, and now it hurts at the base. Is it a pulley? Not always. Most people get back on the wall without surgery, if they stop in time and load gradually.",
     body="""
 <h2>What is a pulley?</h2>
 <p>A pulley is a band of connective tissue that holds the flexor tendons close to the finger bones. Each finger has several. When you close your fingers on a small hold, especially in a full crimp, the pulleys take a high load. In climbers, the ones injured most often are the A2 pulley, at the base of the finger, and the A4, on the middle segment.</p>
@@ -22,9 +22,11 @@ EN_ARTICLES["finger-pain-climbing"] = dict(
   <li>You heard or felt a "pop" when it happened.</li>
   <li>There is marked swelling, bruising or loss of movement.</li>
   <li>The tendon stands out under the skin (bowstringing) when you bend the finger against resistance.</li>
+  <li>The finger doesn't fully bend or straighten.</li>
   <li>The climber is under 18 and the pain is at a finger joint.</li>
+  <li>The finger is red, hot and swollen, or you have a fever. In that case, see a doctor the same day.</li>
 </ul>
-<p>Diagnosis is based on a hands-on examination, with ultrasound or other imaging when needed.</p>
+<p>Diagnosis is based on a hands-on examination, with ultrasound or other imaging when needed. Your pain doesn't fit this description? <a href="/en/articles/finger-pain-not-pulley/">Not every finger pain is a pulley injury</a>.</p>
 <h2>What treatment looks like</h2>
 <p>Pulley injuries are graded from 1 to 4. The lower grades are usually treated conservatively, without surgery. For grade 3 it depends on the case, and for grade 4 surgery is considered. In most injuries, rehab moves through stages:</p>
 <ol>
@@ -35,7 +37,7 @@ EN_ARTICLES["finger-pain-climbing"] = dict(
 </ol>
 <p>Tape can give some support when you return to climbing, but it doesn't replace gradual loading. It isn't a reason to climb through pain either.</p>
 <h2>Teenagers are a different story</h2>
-<p>In adolescents, finger pain is not always a pulley. The growth plates are still open and can be injured by repeated load. This is most common around ages 13–15, and the pain is usually on the back of the middle finger joint (the PIP joint). A normal X-ray doesn't rule it out, and sometimes an MRI is needed. In a survey of 267 young competitors in the US, more than half could not say what a growth plate injury is.</p>
+<p>In adolescents, finger pain is not always a pulley. The growth plates are still open and can be injured by repeated load. This is most common around ages 13–15, and the pain is usually on the back of the middle finger joint (the PIP joint). A normal X-ray doesn't rule it out, and sometimes an MRI is needed. In a survey of 267 young competitors in the US, only about 18% could correctly identify what a growth plate injury is.</p>
 <p><strong>My rule:</strong> pain at a finger joint in a growing athlete? Stop loading the fingers and get it checked. <a href="/en/articles/youth-finger-pain/">More on finger pain in young climbers</a>.</p>""",
     faq=[("Can I keep climbing with finger pain?", "Not through the pain. Sometimes you can continue on big holds or with other training, but first you need to know what is injured."),
          ("How long until I can climb again?", "It depends on the grade of the injury and how it responds to loading: from weeks to several months. Progress sets the timeline, not the calendar."),
@@ -84,7 +86,7 @@ EN_ARTICLES["finger-strength-training"] = dict(
     faq=[("How many times a week should I hangboard?", "Twice a week is enough for most climbers. Reduce your climbing load to make room for it."),
          ("Hangboard before or after climbing?", "Usually before, after a full warm-up while your fingers are fresh, or on a separate day."),
          ("When can children start?", "Children get stronger from varied climbing. Intense loading and added weight can be introduced gradually from age 15–16, only after checking that growth is nearly complete, with professional guidance. Some researchers recommend waiting until 16, or until the growth plates have closed.")],
-    sources=["https://doi.org/10.1186/s40798-024-00677-w", "https://link.springer.com/article/10.1186/s40798-024-00793-7", "https://open.fau.de/items/fe04ac67-754b-41ea-a24f-15b5b2bc6e44/full", "https://doi.org/10.3389/fspor.2026.1994765", "https://doi.org/10.1136/bmjsem-2024-002212"])
+    sources=["https://doi.org/10.1186/s40798-024-00677-w", "https://link.springer.com/article/10.1186/s40798-024-00793-7", "https://open.fau.de/items/fe04ac67-754b-41ea-a24f-15b5b2bc6e44/full", "https://doi.org/10.3389/fspor.2026.1994765"])
 
 EN_ARTICLES["youth-finger-pain"] = dict(
     cta="Questions about training load for a young climber? Write to me.",
@@ -110,13 +112,15 @@ EN_ARTICLES["youth-finger-pain"] = dict(
   <li><strong>A normal X-ray doesn't close the case.</strong> The injury doesn't always show on an X-ray. If pain persists, ask about an MRI.</li>
   <li><strong>Tell the coach.</strong> Kids tend to play down pain before a competition.</li>
 </ol>
+<h2>When not to wait</h2>
+<p>Get checked the same day if the finger is red, hot and swollen or there is a fever, if it looks crooked, or if it can't be moved after an injury.</p>
 <h2>How long does it take?</h2>
-<p>In many cases rest from climbing is needed, and often a long one. It helps to prepare your child for that. The range is wide: in one review, return to climbing took between two weeks and six months, and 91% returned. The others did not because of ongoing pain. In another case series, load was reduced for 3 to 12 months. The return starts only once the treating clinician clears it, on big, open holds.</p>
+<p>In many cases rest from climbing is needed, and often a long one. It helps to prepare your child for that. The range is wide: in one review, return to climbing took between two weeks and six months, and 91% returned. In a series of 28 young climbers it took longer: without a fracture, recovery took 24 weeks on average, and when there was a fracture, healing on X-ray took 35 weeks on average. Load was reduced there for 3 to 12 months. The return starts only once the treating clinician clears it, on big, open holds.</p>
 <p>Why not ignore it? Continuing to load an injured growth plate can lead to early closure and a permanent deformity of the finger.</p>
 <h2>How to lower the risk</h2>
 <ul>
   <li><strong>Reasonable weekly volume.</strong> High weekly training volume has been linked to a higher risk of overuse injuries in young athletes, and in my view it is one of the first things to look at. The studies show an association, not a cause. In competitive youth climbers, more hours per session and per year were associated with more injuries, and similar links were found in other sports. Nobody knows exactly how many hours are too many, and in the study of 95 injured climbers, hours did not predict growth plate injuries specifically. So count everything together: team training, individual sessions, free climbing and competitions. Increase gradually, and cut back when pain appears.</li>
-  <li><strong>Less crimping.</strong> Measured in 37 pain-free adolescents, the joint shifted more than four times as much under load in a crimp as in an open-hand grip. That suggests a possible mechanism, but doesn't prove that crimping causes the injury. The researchers recommend avoiding it until growth is complete.</li>
+  <li><strong>Less crimping.</strong> Measured in 37 pain-free adolescents, the joint shifted more than four times as much under load in a crimp as in an open-hand grip. That suggests a possible mechanism, but doesn't prove that crimping causes the injury. In the study of 95 injured climbers, preferred grip, campus training and added weight did not significantly predict growth plate injuries, so this is caution, not a proven cause. The researchers recommend avoiding it until growth is complete.</li>
   <li><strong>No campus board and no added weight while growing.</strong> That is the recommendation in the 2026 study. Mine: not before age 15–16, and only after checking that growth is nearly complete, with professional guidance and care. Age alone doesn't tell you that growth has finished.</li>
   <li><strong>Variety.</strong> Different styles, angles and grip types, plus rest days.</li>
   <li><strong>Ask.</strong> "Do any of your fingers hurt?" once a week is a simple and useful check.</li>
@@ -173,7 +177,7 @@ EN_ARTICLES["train-dont-test-fingers"] = dict(
 <h2>Testing and training are two different things</h2>
 <p>A test shows what you can do today. Training gives your body a reason to get stronger, and leaves enough in the tank to do it again next week. In my experience, when people go to failure on every set, the third set already falls apart, the times get shorter, and the session ends up smaller than planned.</p>
 <h2>What the research found</h2>
-<p><strong>Do you need to reach failure?</strong> An analysis of many strength training studies found similar strength gains even when sets stopped short of failure. For muscle growth, getting close to failure did matter. The analysis did not look at finger strength.</p>
+<p><strong>You don't have to reach failure to get stronger.</strong> An analysis of many strength training studies found similar strength gains even when sets stopped short of failure. For muscle growth, getting close to failure did matter. The analysis did not look at finger strength.</p>
 <h2>The benefit builds over time</h2>
 <p>Over the long run I expect better progress from working just short of failure, because in practice you recover from it better. In a study of ten trained men, training to failure slowed recovery over the following 24 to 48 hours, compared with sets stopped at half of the possible reps, even when total reps were equal. When you recover faster, you arrive fresh, keep the quality high and add up more good sessions. That study didn't test stopping very close to failure, and it used squats and bench press, not fingers. So the advice to keep a small reserve comes from my coaching experience.</p>
 <h2>How to know the load is right</h2>
@@ -242,7 +246,7 @@ EN_ARTICLES["finger-pain-not-pulley"] = dict(
 <h2>Load isn't only about intensity</h2>
 <p>Many climbers look for the one hard move that hurt them. Sometimes there isn't one. A long session on easy boulders can put hundreds of holds through a finger. So I first ask what has changed in the last month: an extra day, longer sessions, or a new gym.</p>
 <h2>Do you have to stop climbing?</h2>
-<p>It depends. In many cases rest is needed, sometimes a long one, especially when the pain is strong, getting worse, or returns every time you increase the load. In other cases you can continue with less load. It's better to decide after an examination than by guessing.</p>
+<p>It depends on what is injured. After a "pop", or when the pain is strong, getting worse, or returns every time you increase the load, stop and get checked, and sometimes a long rest is needed. With tendon sheath irritation you can often continue with less load. It's better to decide after an examination than by guessing.</p>
 <p>In a study of 65 climbers with flexor tenosynovitis, all returned to climbing without surgery. The clinic's advice was easy climbing on big holds, not complete rest. In practice most of them stopped completely for a while, about four weeks on average, and the researchers found no advantage to stopping completely. The study relied on what climbers remembered and had no comparison group, so it doesn't prove which treatment is best.</p>
 <p>You also need patience. Symptoms lasted about 30 weeks on average, and in half of the climbers they came and went along the way. Many still had occasional pain after returning.</p>
 <h2>If you keep climbing, what to change</h2>
@@ -475,14 +479,14 @@ EN_ARTICLES["is-bouldering-dangerous"] = dict(
 <h2>How often do people really get hurt?</h2>
 <p>It depends on what you count. Two studies from Germany show this nicely:</p>
 <ul>
-  <li><strong>Counting everything:</strong> of 507 boulderers, 44% reported at least one injury in a year. 78% of the injuries were in the mildest category, and 3% in a more serious one.</li>
+  <li><strong>Counting everything:</strong> of 507 boulderers, 44% reported at least one injury in a year. 78% of the injuries were in the mildest category, 19% in the next one up, and 3% in the third.</li>
   <li><strong>Counting accidents recorded at the gym:</strong> in more than half a million visits to one gym with bouldering and ropes, 30 injuries were recorded in five years. Six of them were in bouldering.</li>
 </ul>
 <p>Both numbers are right. Many climbers deal with pain or a minor injury, and few are seriously hurt in a session.</p>
 <h2>Myth 1: Bouldering is more dangerous than "regular" sports</h2>
 <p>A 2010 analysis of more than 400 studies compared different sports. Bouldering, sport climbing and indoor climbing had fewer injuries, and milder ones, than popular sports such as soccer and basketball. The analysis isn't new, and each study defined an injury a little differently, so it's a direction and not an exact ranking.</p>
 <h2>Myth 2: The big danger is to your fingers</h2>
-<p>Hand and finger injuries really are more common. But <strong>the more serious injuries are usually in the legs</strong>, and they are linked to falling or jumping off the wall. Among 430 people who came to an emergency department in Munich after bouldering, the ankle was the most commonly injured area, followed by the knee. About one in five needed surgery.</p>
+<p>Hand and finger injuries really are more common. But <strong>leg injuries tend to be more serious</strong>, and they are mostly linked to falling or jumping off the wall. Among 430 people who came to an emergency department in Munich after bouldering, most injuries were in the legs. The ankle was the most commonly injured area, followed by the knee. About one in five needed surgery.</p>
 <h2>Myth 3: There's a mat, so you can fall any way you like</h2>
 <p>In a survey of 245 people injured in a bouldering fall, 94% landed on a mat. The mat softens the impact, but it doesn't stop an ankle from rolling. The height doesn't have to be great either: at a hospital in the UK, the average height of the falls seen there was 2.9 meters.</p>
 <h2>Myth 4: People mostly get hurt on dynos and overhangs</h2>
@@ -507,7 +511,7 @@ EN_ARTICLES["is-bouldering-dangerous"] = dict(
   <li><strong>Gradually add</strong> a little height, an overhang, and a fall with a slight rotation. Change one thing at a time.</li>
   <li><strong>Keep doing it regularly:</strong> a few planned falls in the warm-up of every session, even if you've been climbing for years.</li>
 </ol>
-<p>It hasn't been proven how much fall practice reduces injuries, but researchers recommend developing and teaching safe falling techniques, and I recommend it at every level. People who practice falling are also less afraid, and climb more freely. After a leg injury, return to this practice gradually and with guidance.</p>
+<p>It hasn't been proven how much fall practice reduces injuries, but researchers recommend developing and teaching safe falling techniques, and I recommend it at every level. In my experience, people who practice falling are also less afraid and climb more freely. After a leg injury, return to this practice gradually and with guidance.</p>
 <h2>How to lower the risk</h2>
 <ol>
   <li><strong>Land well:</strong> both feet, soft knees, and roll back. Don't reach back with your hands.</li>
@@ -520,9 +524,9 @@ EN_ARTICLES["is-bouldering-dangerous"] = dict(
 <h2>So, should you climb?</h2>
 <p>Yes. Bouldering isn't risk-free, but it isn't what its reputation says either. A large part of the risk comes down to things you can learn: how to fall, when to rest and when to stop.</p>""",
     faq=[("Is bouldering more dangerous than rope climbing?", "There's no clear-cut answer. Bouldering has more landings and more high-intensity load. Rope climbing has fewer landings, but a belaying mistake can be very serious."),
-         ("Is it suitable for children?", "Yes, with supervision, learning how to fall, and plenty of variety. Finger pain in children and teenagers is a reason to stop and get it checked."),
+         ("Is it suitable for children?", "Yes, with supervision, learning how to fall, and plenty of variety. In a survey of young competitors in the US, bouldering, unsupervised climbing and returning to climbing while still in pain were associated with more injuries. That is a link, not proof of a cause. Finger pain in children and teenagers is a reason to stop and get it checked."),
          ("What is the most common serious injury?", "In hospital studies it's mainly the ankle: sprains and fractures after a fall.")],
-    sources=["https://doi.org/10.1016/j.wem.2021.02.002", "https://doi.org/10.1016/j.wem.2013.03.020", "https://doi.org/10.2165/11533690-000000000-00000", "https://doi.org/10.1016/j.injury.2022.02.003", "https://doi.org/10.1016/j.injury.2026.113359", "https://doi.org/10.3389/fspor.2025.1609133", "https://doi.org/10.3389/fspor.2023.1269870"])
+    sources=["https://doi.org/10.1016/j.wem.2021.02.002", "https://doi.org/10.1016/j.wem.2013.03.020", "https://doi.org/10.2165/11533690-000000000-00000", "https://doi.org/10.1016/j.injury.2022.02.003", "https://doi.org/10.1016/j.injury.2026.113359", "https://doi.org/10.3389/fspor.2025.1609133", "https://doi.org/10.3389/fspor.2023.1269870", "https://doi.org/10.1016/j.wem.2021.09.005"])
 SOURCE_TITLES.update({
     "j.wem.2021.02.002": "Indoor Bouldering: A Prospective Injury Evaluation (2021)",
     "j.wem.2013.03.020": "Acute injury risk and severity in indoor climbing: a prospective analysis of 515,337 indoor climbing wall visits in 5 years (2013)",
