@@ -174,7 +174,6 @@ EN_ARTICLES["train-dont-test-fingers"] = dict(
 <p>A test shows what you can do today. Training gives your body a reason to get stronger, and leaves enough in the tank to do it again next week. In my experience, when people go to failure on every set, the third set already falls apart, the times get shorter, and the session ends up smaller than planned.</p>
 <h2>What the research found</h2>
 <p><strong>Do you need to reach failure?</strong> An analysis of many strength training studies found similar strength gains even when sets stopped short of failure. For muscle growth, getting close to failure did matter. The analysis did not look at finger strength.</p>
-<p><strong>Do you need 100% load?</strong> In a hangboard trial, 54 climbers were split into four groups for four weeks, with two sessions a week. One group produced maximal force for 6 seconds at a time, without reaching exhaustion, and gained about 14% in strength. Another did repeated hangs at 80% with short rests until fatigued. It gained about 12%, and its endurance improved too. At 60%, the strength gain was not significant. So you can get stronger at 80% as well, but not with just any light load. The trial was short, and it didn't test whether leaving a reserve is better.</p>
 <h2>The benefit builds over time</h2>
 <p>Over the long run I expect better progress from working just short of failure, because in practice you recover from it better. In a study of ten trained men, training to failure slowed recovery over the following 24 to 48 hours, compared with sets stopped at half of the possible reps, even when total reps were equal. When you recover faster, you arrive fresh, keep the quality high and add up more good sessions. That study didn't test stopping very close to failure, and it used squats and bench press, not fingers. So the advice to keep a small reserve comes from my coaching experience.</p>
 <h2>How to know the load is right</h2>
@@ -191,7 +190,7 @@ EN_ARTICLES["train-dont-test-fingers"] = dict(
 <p>When you do test, do it fresh, after a long warm-up and under the same conditions as last time. Don't add finger training on a test day. If you're in pain, or for a young climber who is still growing, there's no reason to test a max.</p>""",
     faq=[("If I keep something in reserve, am I missing out on progress?", "Probably not in strength. In strength training studies, gains were similar when people stopped before failure. This hasn't been studied enough in fingers, so I also rely on experience: what matters is repeating good sessions over time."),
          ("My fingers always hurt a little after training. Is that okay?", "Tired is fine. Pain in a joint or at a specific point is not. If it keeps happening, reduce the load and find out why.")],
-    sources=["https://doi.org/10.3389/fspor.2022.862782", "https://doi.org/10.1007/s40279-024-02069-2", "https://doi.org/10.1007/s00421-017-3725-7"])
+    sources=["https://doi.org/10.1007/s40279-024-02069-2", "https://doi.org/10.1007/s00421-017-3725-7"])
 
 EN_ARTICLES["feet-cutting-overhang"] = dict(
     cta="Want me to look at how you climb? Send me a video.",
