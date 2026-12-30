@@ -45,3 +45,4 @@
 - **English site (2026-12-27):** `en/` home, `online-coaching/`, `talks/` (no Hebrew twin), `articles/` + 8 articles. Texts in `tools/english.py` and `tools/english_articles.py`, built by `tools/build-pages.py`.
   A fact changed in a Hebrew article → change the English one too (same slug, numbers, sources). Online coaching is never described as physiotherapy treatment. App shots `assets/app-*-en.webp` = fictional data.
   Client quotes appear in Hebrew (home, online) AND English (en/, en/online-coaching/); remove in all places on request.
+- **Parents page (2026-12-30):** `climbing-for-kids/` + `en/climbing-for-kids/` (menu "להורים" / "For parents"). A guide, not a service: kept out of the offer catalog, WebPage in the structured data. Texts: `PAGES` in build-pages.py and `PARENTS` in english.py; change both together.

@@ -124,7 +124,8 @@ EN_ARTICLES["youth-finger-pain"] = dict(
   <li><strong>No campus board and no added weight while growing.</strong> That is the recommendation in the 2026 study. Mine: not before age 15–16, and only after checking that growth is nearly complete, with professional guidance and care. Age alone doesn't tell you that growth has finished.</li>
   <li><strong>Variety.</strong> Different styles, angles and grip types, plus rest days.</li>
   <li><strong>Ask.</strong> "Do any of your fingers hurt?" once a week is a simple and useful check.</li>
-</ul>""",
+</ul>
+<p>For the wider picture, including choosing a coach and how much to train: <a href="/en/climbing-for-kids/">Climbing for kids and teens, a guide for parents</a>.</p>""",
     faq=[("It only hurts when climbing. Does it still need checking?", "Yes. Pain on the back of the middle finger joint in a teenager is a reason to stop and get checked, even if it isn't felt in daily life."),
          ("Can they take a painkiller and compete?", "No. A painkiller hides the finger's warning sign while the load keeps doing damage."),
          ("Can they keep climbing while it heals?", "Not necessarily. In many cases rest from climbing is needed, and it is often long. The treating clinician decides when to return and how fast. Meanwhile, ask whether training that doesn't load the fingers is suitable, such as legs, core and mobility.")],

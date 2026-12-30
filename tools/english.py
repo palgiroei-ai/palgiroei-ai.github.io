@@ -147,6 +147,62 @@ HOME = dict(
 </section>
 <figure class="big"><blockquote>I have to brag a little, 7a to 7c+ in a year. Thank you for everything... it wouldn't have happened without you.</blockquote><figcaption>A climber after a year of plans and one-on-one sessions. Translated from Hebrew.</figcaption></figure>""")
 
+PARENTS = dict(
+    title="Climbing for Kids and Teens: A Guide for Parents | Roei Palgi",
+    desc="How to choose a climbing coach for your child, how much training is enough, when to start competing and when pain needs a check-up. From a youth coach and physiotherapist.",
+    h1="Climbing for kids and teens: a guide for parents",
+    lead="Your child has fallen in love with climbing and you want to do it right. Here is what matters, from a coach of young athletes who is also a physiotherapist.",
+    wa="Hi Roei, I'm writing from the parents' page on your site. I'd like to ask about climbing for my child.",
+    cta="Ask me on WhatsApp", ask="Tell me about your child: age, how long they've been climbing and what they want.",
+    body="""
+<h2>Which stage are you at?</h2>
+<ul class="cards">
+<li><strong>Just starting</strong>The goal is to have fun, move a lot and learn to fall. No training plan needed, and no finger exercises either.</li>
+<li><strong>Training regularly</strong>Now it matters to have a coach who knows your child, rest days, and someone keeping track of everything they do in a week.</li>
+<li><strong>Wanting to compete</strong>Add planning around competitions, tactics and handling pressure, at a pace that suits their age.</li>
+</ul>
+<section class="band band--sand">
+<h2>How to choose a coach</h2>
+<p>Go and watch one session, and ask:</p>
+<ol class="steps">
+<li><strong>What is the goal for this year?</strong> A good answer is about the child, not only grades and medals.</li>
+<li><strong>What happens when something hurts?</strong> Look for someone who stops, tells you and sends the child to be checked.</li>
+<li><strong>When do you start finger training?</strong> The answer should depend on age, growth and experience.</li>
+<li><strong>How do you talk after a competition that went badly?</strong> Over time this affects a child no less than the training itself.</li>
+</ol>
+</section>
+<h2>How many sessions a week?</h2>
+<p>No single number suits everyone. Count all the sport in the same week: training, other clubs, PE lessons and "I just popped to the gym with friends".</p>
+<p>In a study of about 1,190 children and teenagers from different sports, those who did more hours of sport a week than their age in years had a higher risk of a serious overuse injury. This is an association, not a safe limit, and the study wasn't about climbers. I see it as a handy signal to stop and check: a 12-year-old doing more than 12 hours a week? It's worth going over the schedule with the coach.</p>
+<p>Signs that the load is too high: pain that keeps coming back, tiredness that doesn't pass, or a child who loved training and suddenly looks for reasons not to go.</p>
+<section class="band band--lilac">
+<h2>Fingers: the most important thing to know</h2>
+<p>While children are growing, pain in the middle of a finger can be a growth plate injury. That is why finger pain in children and teenagers is a reason to stop and get checked, even without swelling, and even if it goes away with rest and comes back.</p>
+<p>Intense or weighted finger training shouldn't start before age 15–16, and then only when growth is nearly complete and with professional guidance.</p>
+<p><a href="/en/articles/youth-finger-pain/">The full guide to finger pain in young climbers</a></p>
+</section>
+<h2>What you can do from the side</h2>
+<ul>
+<li><strong>Ask "was it fun?"</strong> before "how many did you send?".</li>
+<li><strong>Protect rest days,</strong> especially before and after a competition.</li>
+<li><strong>Tell the coach</strong> about pain, poor sleep or a busy time at school.</li>
+<li><strong>Leave the instructions on the wall</strong> to the coach. What your child needs from you is mostly support.</li>
+</ul>
+<section class="band band--dark">
+<h2>How I can help</h2>
+<p>I'm Roei Palgi, head coach of the Wingate Climbing Academy and a physiotherapist, with more than ten years of competition coaching. I coach young athletes and stay in open contact with their parents along the way.</p>
+<ul>
+<li>In Israel: competition coaching, one-on-one technique lessons and physiotherapy.</li>
+<li>Anywhere else: <a href="/en/online-coaching/">online climbing coaching</a>.</li>
+</ul>
+</section>
+<p class="note">Source for the hours of sport: <a href="https://doi.org/10.1177/0363546514567298">Sports-specialized intensive training and the risk of injury in young athletes (American Journal of Sports Medicine, 2015)</a>. This page is general information, not medical advice or a substitute for an individual assessment.</p>""",
+    faq=[("At what age can children start climbing?", "There is no single age. For young children it's mostly play and movement with an adult, and later they can join a group. It matters more that the place is safe and the child enjoys it."),
+         ("My child doesn't want to compete. Is that OK?", "Absolutely. You can improve and love climbing without competing. If the wish comes, they can start later."),
+         ("Do young climbers need strength training?", "They can work on strength with bodyweight and exercises that suit their age, with guidance. Intense or weighted finger training waits until age 15–16, depending on growth and experience."),
+         ("It only hurts when they climb. Should we wait?", "If it's a finger, don't wait: stop climbing and get it checked. Any other pain that returns every session is worth checking too."),
+         ("Do you coach under-18s?", "Yes, with the consent of a parent or guardian, and in open contact with you along the way.")])
+
 ORDER = [("youth-finger-pain"), ("finger-pain-climbing"), ("finger-strength-training"), ("train-dont-test-fingers"), ("mri-findings-without-pain"), ("finger-pain-not-pulley"), ("one-boulder-three-ways"), ("is-bouldering-dangerous"), ("climbers-elbow"), ("shoulder-pain-climbing"), ("feet-cutting-overhang")]
 
 FOOT = """<footer>
@@ -206,20 +262,22 @@ def build(write, HEAD, ld, esc, alt, SITE, WA, business, person, he_articles, pr
 {ask("Tell me what you're working towards.", wa)}</div></main>
 """ + FOOT)
 
-    for slug, p, he in (("online-coaching", ONLINE, "/online-coaching/"), ("talks", TALKS, None)):
+    for slug, p, he in (("online-coaching", ONLINE, "/online-coaching/"), ("talks", TALKS, None), ("climbing-for-kids", PARENTS, "/climbing-for-kids/")):
         path, wa = f"/en/{slug}/", msg(p["wa"])
         service = {"@type": "Service", "@id": SITE + path + "#service", "name": p["h1"], "description": p["desc"], "url": SITE + path, "provider": {"@id": SITE + "/#business"},
-                   "availableLanguage": "en", "areaServed": "Worldwide" if slug == "online-coaching" else ["Worldwide (online)", "Europe"]}
+                   "availableLanguage": "en", "areaServed": ["Worldwide (online)", "Europe"] if slug == "talks" else "Worldwide"}
+        if slug == "climbing-for-kids":   # a guide, not a service
+            service = {"@type": "WebPage", "@id": SITE + path + "#page", "name": p["h1"], "description": p["desc"], "url": SITE + path, "inLanguage": "en", "author": {"@id": SITE + "/#roei"}}
         crumbs = {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PalgiTraining", "item": SITE + "/en/"}, {"@type": "ListItem", "position": 2, "name": p["h1"], "item": SITE + path}]}
         other = ('/en/talks/', 'Talks and lectures') if slug == "online-coaching" else ('/en/online-coaching/', 'Online climbing coaching')
         write(path[1:] + "index.html", head(path, he, p["title"], p["desc"], [service, crumbs, faq_ld(p["faq"]), biz, person]) + top(he or "/", wa) + f"""<div class="intro intro--solo"><div>
 <h1>{p["h1"]}</h1>
 <p class="lead">{p["lead"]}</p>
-<p><a class="cta" href="{wa}">{"Book an intro call" if slug == "online-coaching" else "Invite me to speak"}</a></p>
+<p><a class="cta" href="{wa}">{p.get("cta") or ("Book an intro call" if slug == "online-coaching" else "Invite me to speak")}</a></p>
 </div>
 </div>
 {p["body"].strip()}
-{faqs(p["faq"])}{ask("What's your next goal?" if slug == "online-coaching" else "Planning an event?", wa)}<nav aria-label="More">
+{faqs(p["faq"])}{ask(p.get("ask") or ("What's your next goal?" if slug == "online-coaching" else "Planning an event?"), wa)}<nav aria-label="More">
   <h2>More</h2>
   <ul class="rows">
     <li><a href="{other[0]}">{other[1]}</a></li>
@@ -259,4 +317,4 @@ def build(write, HEAD, ld, esc, alt, SITE, WA, business, person, he_articles, pr
 """ + FOOT)
     write("en/privacy/index.html", head("/en/privacy/", "/privacy.html", "Privacy policy · PalgiTraining", "What information palgitraining.com collects, why, and your rights.", None)
           + top("/privacy.html", msg(HOME["wa"])) + privacy.strip() + "\n</div></main>\n" + FOOT)
-    return ["/en/", "/en/online-coaching/", "/en/talks/", "/en/articles/"] + [f"/en/articles/{s}/" for s in live] + ["/en/privacy/"]
+    return ["/en/", "/en/online-coaching/", "/en/talks/", "/en/climbing-for-kids/", "/en/articles/"] + [f"/en/articles/{s}/" for s in live] + ["/en/privacy/"]

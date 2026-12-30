@@ -31,7 +31,7 @@ def dialog(en="/en/"):
   </div>
 </dialog>'''
 
-LINKS_EN = [("/en/", "Home"), ("/en/online-coaching/", "Online coaching"), ("/en/talks/", "Talks and lectures"), ("/en/articles/", "Articles")]
+LINKS_EN = [("/en/", "Home"), ("/en/online-coaching/", "Online coaching"), ("/en/talks/", "Talks and lectures"), ("/en/climbing-for-kids/", "For parents"), ("/en/articles/", "Articles")]
 _main_en = "\n".join(f'      <li><a href="{u}">{t}</a></li>' for u, t in LINKS_EN)
 def dialog_en(he="/"):
     return f'''<dialog class="menu" id="site-menu" aria-label="Site menu">

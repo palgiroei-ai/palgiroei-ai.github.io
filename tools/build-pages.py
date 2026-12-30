@@ -294,7 +294,7 @@ BUSINESS = {
     "areaServed": [{"@type": "City", "name": "תל אביב"}, {"@type": "City", "name": "נתניה"}, {"@type": "Country", "name": "ישראל"}],
     "founder": {"@id": SITE + "/#roei"}, "sameAs": SAME_AS,
     "hasOfferCatalog": {"@type": "OfferCatalog", "name": "שירותים", "itemListElement": [
-        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": p["h1"], "url": f"{SITE}/{s}/"}} for s, p in PAGES.items()]},
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": p["h1"], "url": f"{SITE}/{s}/"}} for s, p in PAGES.items() if s != "climbing-for-kids"]},
 }
 WEBSITE = {"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/", "name": "PalgiTraining", "alternateName": "רועי פלגי",
            "inLanguage": "he", "publisher": {"@id": SITE + "/#business"}}
@@ -371,7 +371,8 @@ def write(path, text):
 
 for slug, p in PAGES.items():
     url = f"{SITE}/{slug}/"
-    en = "/en/online-coaching/" if slug == "online-coaching" else "/en/"
+    twin = slug in ("online-coaching", "climbing-for-kids")   # has an English page
+    en = f"/en/{slug}/" if twin else "/en/"
     graph = [
         {"@type": "Service", "@id": url + "#service", "name": p["h1"], "description": p["desc"], "url": url, "image": f"{SITE}/assets/{p['img']}",
          "provider": {"@id": SITE + "/#business"}, "areaServed": BUSINESS["areaServed"]},
@@ -380,6 +381,8 @@ for slug, p in PAGES.items():
             {"@type": "ListItem", "position": 2, "name": p["nav"], "item": url}]},
         {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in p["faq"]]},
         {k: v for k, v in BUSINESS.items() if k != "hasOfferCatalog"}, PERSON]
+    if slug == "climbing-for-kids":   # a guide, not a service
+        graph[0] = {"@type": "WebPage", "@id": url + "#page", "name": p["h1"], "description": p["desc"], "url": url, "inLanguage": "he", "author": {"@id": SITE + "/#roei"}}
     others = "\n".join(f'    <li><a href="/{s}/">{o["h1"]}</a></li>' for s, o in PAGES.items() if s != slug)
     wa = WA + ("?text=" + urllib.parse.quote(p["wa"]) if p.get("wa") else "")
     ask = f'<strong>{p["ask"]}</strong></p>\n  <p><a class="cta" href="{esc(wa)}">כתבו לי בוואטסאפ</a>' if p.get("ask") else f'<strong>מתחילים בשיחת היכרות.</strong> כתבו לי ונחשוב יחד מה מתאים לכם.</p>\n  <p><a class="cta" href="{esc(wa)}">כתבו לי בוואטסאפ</a>'
@@ -387,7 +390,7 @@ for slug, p in PAGES.items():
     # photo_in_body: the page places its photo itself
     photo = "" if p.get("photo_in_body") else f'<figure><img src="/assets/{p["img"]}" width="{p["w"]}" height="{p["h"]}" alt="{p["alt"]}">{credit}</figure>'
     faq = "\n".join(f"<div><h3>{q}</h3>\n<p>{a}</p></div>" for q, a in p["faq"])
-    write(f"{slug}/index.html", HEAD.format(menu=menu.HEAD + "\n", lang="he", dir="rtl", title=esc(p["title"]), desc=esc(p["desc"]), url=url, alt=alt(f"/{slug}/", en) if slug == "online-coaching" else "", ld=ld(graph)) + f"""<a class="skip" href="#main">דלגו לתוכן הראשי</a>
+    write(f"{slug}/index.html", HEAD.format(menu=menu.HEAD + "\n", lang="he", dir="rtl", title=esc(p["title"]), desc=esc(p["desc"]), url=url, alt=alt(f"/{slug}/", en) if twin else "", ld=ld(graph)) + f"""<a class="skip" href="#main">דלגו לתוכן הראשי</a>
 <header><div class="wrap">
   <a href="/"><img src="/assets/logo-palgitraining.svg" width="932" height="301" alt="PalgiTraining, לדף הבית"></a>
   <div class="top"><a class="cta cta--sm" href="{WA}">דברו איתי</a>{menu.button(en)}</div>
