@@ -457,3 +457,77 @@ SOURCE_TITLES.update({
     "fspor.2023.1269870": "Risk factors and injury prevention strategies for overuse injuries in adult climbers: a systematic review (2023)",
     "jsr.0000000000001199": "More Than Just Another Elbow Tendinopathy: misdiagnosed ulnar nerve compression in climbing (2024)",
 })
+
+EN_ARTICLES["is-bouldering-dangerous"] = dict(
+    published="2026-12-30",
+    cta="Want to progress in bouldering without collecting injuries? Write to me.",
+    title="Is Bouldering Dangerous? What the Research Really Says | Roei Palgi",
+    desc="Why bouldering has a reputation for injuries, how often people really get hurt, which injuries are more serious, and what lowers the risk. Myths versus studies.",
+    h1="Is bouldering dangerous? What's true and what's a myth",
+    lead="\"Bouldering? Everyone gets hurt there.\" There's a grain of truth in it: minor injuries are common. But serious ones are rarer than people think, and they don't always happen where you'd expect.",
+    body="""
+<h2>Where does the reputation come from?</h2>
+<ul>
+  <li><strong>Every fall reaches the mat.</strong> On a rope, the rope stops you. In bouldering you fall all the way down, often many times a session.</li>
+  <li><strong>Hospitals only see the people who got hurt.</strong> Emergency department studies show which serious injuries happen, but not how many people climbed at the same time and went home fine.</li>
+  <li><strong>The word "injury" covers everything.</strong> Torn skin, a sore finger and a broken ankle are sometimes counted together.</li>
+</ul>
+<h2>How often do people really get hurt?</h2>
+<p>It depends on what you count. Two studies from Germany show this nicely:</p>
+<ul>
+  <li><strong>Counting everything:</strong> of 507 boulderers, 44% reported at least one injury in a year. 78% of the injuries were in the mildest category, and 3% in a more serious one.</li>
+  <li><strong>Counting accidents recorded at the gym:</strong> in more than half a million visits to one gym with bouldering and ropes, 30 injuries were recorded in five years. Six of them were in bouldering.</li>
+</ul>
+<p>Both numbers are right. Many climbers deal with pain or a minor injury, and few are seriously hurt in a session.</p>
+<h2>Myth 1: Bouldering is more dangerous than "regular" sports</h2>
+<p>A 2010 analysis of more than 400 studies compared different sports. Bouldering, sport climbing and indoor climbing had fewer injuries, and milder ones, than popular sports such as soccer and basketball. The analysis isn't new, and each study defined an injury a little differently, so it's a direction and not an exact ranking.</p>
+<h2>Myth 2: The big danger is to your fingers</h2>
+<p>Hand and finger injuries really are more common. But <strong>the more serious injuries are usually in the legs</strong>, and they are linked to falling or jumping off the wall. Among 430 people who came to an emergency department in Munich after bouldering, the ankle was the most commonly injured area, followed by the knee. About one in five needed surgery.</p>
+<h2>Myth 3: There's a mat, so you can fall any way you like</h2>
+<p>In a survey of 245 people injured in a bouldering fall, 94% landed on a mat. The mat softens the impact, but it doesn't stop an ankle from rolling. The height doesn't have to be great either: at a hospital in the UK, the average height of the falls seen there was 2.9 meters.</p>
+<h2>Myth 4: People mostly get hurt on dynos and overhangs</h2>
+<p>In the same survey, just as many falls happened after a static move as after a dynamic one. The most common cause was <strong>a foot slip</strong>, ahead of dynos. And the wall people fell from most often was the vertical one. These are the falls you aren't ready for.</p>
+<p>The survey only included people who were injured, so it shows how injuries happen, not which wall is more dangerous.</p>
+<h2>So what is true?</h2>
+<p>Bouldering is high-intensity climbing. A 2023 review found a link between bouldering, high intensity and previous injury, and more overuse injuries, for example in the fingers. Most of those studies looked at a single point in time, so they don't prove that bouldering is the cause. In practice it's a good reason to plan rest, not to stop climbing.</p>
+<h2>The hobby without a plan</h2>
+<p>There's something else I see a lot, and it has less to do with the wall than with how people train. At a weights gym, many people get a program: how many sets, how much weight and when to finish. People come bouldering to have fun, meet friends and climb whatever they feel like.</p>
+<p>That's a big part of the joy, but it also means a session easily lasts three hours: try a hard problem, rest, talk, and go back to the same problem again and again. Because of the breaks, you don't always feel how much load has built up. Your fingers, elbows and shoulders have been through dozens of hard attempts, and the last falls come when you're already tired.</p>
+<p>You don't have to turn your hobby into a strict program. A few decisions before you start are enough:</p>
+<ul>
+  <li><strong>What is today?</strong> A day of hard problems, or an easy day with lots of movement.</li>
+  <li><strong>How many hard attempts?</strong> Set a number in advance instead of waiting for your body to stop you.</li>
+  <li><strong>When do I finish?</strong> When the attempts get worse, not when you can no longer hold on.</li>
+</ul>
+<h2>Falling is a skill, and you can train it</h2>
+<p>Most boulderers fall in every session, but few have ever practiced falling. Sometimes you get a short explanation on your first visit, and that's it. In the survey above, 85% of the falls that caused an injury were unplanned. So it helps if your body already knows the right response.</p>
+<ol>
+  <li><strong>Start on the mat:</strong> lower into a squat and roll back, arms crossed in front of you.</li>
+  <li><strong>Move to a low fall from the wall,</strong> with your feet close to the mat.</li>
+  <li><strong>Gradually add</strong> a little height, an overhang, and a fall with a slight rotation. Change one thing at a time.</li>
+  <li><strong>Keep doing it regularly:</strong> a few planned falls in the warm-up of every session, even if you've been climbing for years.</li>
+</ol>
+<p>It hasn't been proven how much fall practice reduces injuries, but researchers recommend developing and teaching safe falling techniques, and I recommend it at every level. People who practice falling are also less afraid, and climb more freely. After a leg injury, return to this practice gradually and with guidance.</p>
+<h2>How to lower the risk</h2>
+<ol>
+  <li><strong>Land well:</strong> both feet, soft knees, and roll back. Don't reach back with your hands.</li>
+  <li><strong>Look at the mat before you start:</strong> no bottles, shoes or people.</li>
+  <li><strong>Pay attention to your feet on easy climbs too.</strong> A slip on a vertical wall catches you off guard.</li>
+  <li><strong>Spread out your hard days,</strong> and don't climb at maximum intensity every session.</li>
+  <li><strong>Don't ignore pain that keeps coming back</strong> in a finger, <a href="/en/articles/climbers-elbow/">elbow</a> or <a href="/en/articles/shoulder-pain-climbing/">shoulder</a>.</li>
+</ol>
+<p>These are my own points as a coach and physiotherapist. Research on preventing bouldering injuries is still at an early stage.</p>
+<h2>So, should you climb?</h2>
+<p>Yes. Bouldering isn't risk-free, but it isn't what its reputation says either. A large part of the risk comes down to things you can learn: how to fall, when to rest and when to stop.</p>""",
+    faq=[("Is bouldering more dangerous than rope climbing?", "There's no clear-cut answer. Bouldering has more landings and more high-intensity load. Rope climbing has fewer landings, but a belaying mistake can be very serious."),
+         ("Is it suitable for children?", "Yes, with supervision, learning how to fall, and plenty of variety. Finger pain in children and teenagers is a reason to stop and get it checked."),
+         ("What is the most common serious injury?", "In hospital studies it's mainly the ankle: sprains and fractures after a fall.")],
+    sources=["https://doi.org/10.1016/j.wem.2021.02.002", "https://doi.org/10.1016/j.wem.2013.03.020", "https://doi.org/10.2165/11533690-000000000-00000", "https://doi.org/10.1016/j.injury.2022.02.003", "https://doi.org/10.1016/j.injury.2026.113359", "https://doi.org/10.3389/fspor.2025.1609133", "https://doi.org/10.3389/fspor.2023.1269870"])
+SOURCE_TITLES.update({
+    "j.wem.2021.02.002": "Indoor Bouldering: A Prospective Injury Evaluation (2021)",
+    "j.wem.2013.03.020": "Acute injury risk and severity in indoor climbing: a prospective analysis of 515,337 indoor climbing wall visits in 5 years (2013)",
+    "11533690-000000000-00000": "Evaluation of injury and fatality risk in rock and ice climbing (Sports Medicine, 2010)",
+    "j.injury.2022.02.003": "Characteristics of bouldering injuries based on 430 patients presented to an urban emergency department (2022)",
+    "j.injury.2026.113359": "Bouldering-related trauma: Injury patterns and operative burden over 10 years at a UK major trauma centre (2026)",
+    "fspor.2025.1609133": "The art of falling: identifying the falls scenarios associated with bouldering injuries (2025)",
+})
