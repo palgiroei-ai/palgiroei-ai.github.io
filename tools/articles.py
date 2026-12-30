@@ -100,6 +100,7 @@ ARTICLES["finger-strength-training"] = dict(
              ("הרכב האימון ופציעות אצבע אצל 488 מטפסים (Frontiers, 2026)", "https://doi.org/10.3389/fspor.2026.1994765")])
 
 ARTICLES["youth-finger-pain"] = dict(
+    parents=True,   # listed on the parents page
     cta="הילד או הילדה מתלוננים על כאב באצבע? כתבו לי.",
     published="2026-12-25",
     title="כאב באצבע אצל נוער מטפס: מדריך להורים | רועי פלגי",

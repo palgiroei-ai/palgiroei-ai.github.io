@@ -89,6 +89,7 @@ EN_ARTICLES["finger-strength-training"] = dict(
     sources=["https://doi.org/10.1186/s40798-024-00677-w", "https://link.springer.com/article/10.1186/s40798-024-00793-7", "https://open.fau.de/items/fe04ac67-754b-41ea-a24f-15b5b2bc6e44/full", "https://doi.org/10.3389/fspor.2026.1994765"])
 
 EN_ARTICLES["youth-finger-pain"] = dict(
+    parents=True,   # listed on the parents page
     cta="Questions about training load for a young climber? Write to me.",
     title="Finger Pain in Young Climbers: A Guide for Parents | Roei Palgi",
     desc="Does your child's finger hurt from climbing? Why it isn't always a pulley in teenagers, which signs need a check-up, and what a safe return to climbing looks like.",

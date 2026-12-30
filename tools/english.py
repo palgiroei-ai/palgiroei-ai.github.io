@@ -262,6 +262,10 @@ def build(write, HEAD, ld, esc, alt, SITE, WA, business, person, he_articles, pr
 {ask("Tell me what you're working towards.", wa)}</div></main>
 """ + FOOT)
 
+    def parents_list(slug):   # same rule as the Hebrew page
+        a = [(s, EN_ARTICLES[s]) for s in ORDER if s in he_articles and s in EN_ARTICLES and EN_ARTICLES[s].get("parents")] if slug == "climbing-for-kids" else []
+        return "" if len(a) < 2 else '\n<h2>Articles for parents</h2>\n<ul class="rows">\n' + "\n".join(f'<li><a href="/en/articles/{s}/"><h3>{x["h1"]}</h3><span>{x["lead"]}</span></a></li>' for s, x in a) + "\n</ul>"
+
     for slug, p, he in (("online-coaching", ONLINE, "/online-coaching/"), ("talks", TALKS, None), ("climbing-for-kids", PARENTS, "/climbing-for-kids/")):
         path, wa = f"/en/{slug}/", msg(p["wa"])
         service = {"@type": "Service", "@id": SITE + path + "#service", "name": p["h1"], "description": p["desc"], "url": SITE + path, "provider": {"@id": SITE + "/#business"},
@@ -276,7 +280,7 @@ def build(write, HEAD, ld, esc, alt, SITE, WA, business, person, he_articles, pr
 <p><a class="cta" href="{wa}">{p.get("cta") or ("Book an intro call" if slug == "online-coaching" else "Invite me to speak")}</a></p>
 </div>
 </div>
-{p["body"].strip()}
+{p["body"].strip()}{parents_list(slug)}
 {faqs(p["faq"])}{ask(p.get("ask") or ("What's your next goal?" if slug == "online-coaching" else "Planning an event?"), wa)}<nav aria-label="More">
   <h2>More</h2>
   <ul class="rows">

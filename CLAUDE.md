@@ -46,3 +46,4 @@
   A fact changed in a Hebrew article → change the English one too (same slug, numbers, sources). Online coaching is never described as physiotherapy treatment. App shots `assets/app-*-en.webp` = fictional data.
   Client quotes appear in Hebrew (home, online) AND English (en/, en/online-coaching/); remove in all places on request.
 - **Parents page (2026-12-30):** `climbing-for-kids/` + `en/climbing-for-kids/` (menu "להורים" / "For parents"). A guide, not a service: kept out of the offer catalog, WebPage in the structured data. Texts: `PAGES` in build-pages.py and `PARENTS` in english.py; change both together.
+  Article for parents → `parents=True` in both article files + a link back to the page; the "מאמרים להורים" list appears by itself from the second one (Roei approved 30.12).

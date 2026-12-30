@@ -369,6 +369,10 @@ def write(path, text):
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     open(path, "w").write(text); print("wrote", path)
 
+def parents_list(slug):   # articles marked parents=True; shown once there are two
+    a = [(s, x) for s, x in ARTICLES.items() if x.get("parents")] if slug == "climbing-for-kids" else []
+    return "" if len(a) < 2 else '\n<h2>מאמרים להורים</h2>\n<ul class="rows">\n' + "\n".join(f'  <li><a href="/articles/{s}/"><h3>{x["h1"]}</h3><span>{x["lead"]}</span></a></li>' for s, x in a) + "\n</ul>"
+
 for slug, p in PAGES.items():
     url = f"{SITE}/{slug}/"
     twin = slug in ("online-coaching", "climbing-for-kids")   # has an English page
@@ -403,7 +407,7 @@ for slug, p in PAGES.items():
 <p><a class="cta" href="{esc(wa)}">{p.get("cta", "דברו איתי בוואטסאפ")}</a></p>
 </div>
 {photo}</div>
-{p["body"].strip()}
+{p["body"].strip()}{parents_list(slug)}
 <h2>שאלות נפוצות</h2>
 <div class="faq">
 {faq}
