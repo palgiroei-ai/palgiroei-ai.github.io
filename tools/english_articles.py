@@ -535,3 +535,50 @@ SOURCE_TITLES.update({
     "j.injury.2026.113359": "Bouldering-related trauma: Injury patterns and operative burden over 10 years at a UK major trauma centre (2026)",
     "fspor.2025.1609133": "The art of falling: identifying the falls scenarios associated with bouldering injuries (2025)",
 })
+
+EN_ARTICLES["one-boulder-three-ways"] = dict(
+    published="2026-12-30",
+    cta="Want to widen your range of movement? Write to me and let's work on technique.",
+    title="One Boulder, Three Ways: A Climbing Technique Drill | Roei Palgi",
+    desc="Topped it? Climb it again, differently. A 20-minute drill that widens your movement: static, dynamic and with new feet, without heavy finger load.",
+    h1="One boulder, three ways",
+    lead="You topped the boulder and moved on to the next one. Hold on. The boulder you've just climbed probably has more solutions you haven't seen, and they can teach you more than the next boulder will.",
+    body="""
+<h2>How to do it</h2>
+<p>Pick a boulder you can climb with confidence. On an easy day, at least three grades below your max. Climb it three times, and each time the solution has to be different.</p>
+<ol>
+  <li><strong>Quiet:</strong> as static as you can. Each foot is placed once, with no readjusting.</li>
+  <li><strong>Flowing:</strong> the same boulder with momentum. Let your hips start the movement, and your hand follows.</li>
+  <li><strong>New feet:</strong> same hands, different foot sequence. A heel, a toe, a foot swap or turning your knee the other way.</li>
+</ol>
+<p>Rest a minute or two between goes. Two or three boulders like this take about twenty minutes. Do it after your warm-up, or as part of an easy session.</p>
+<h2>What to ask after each go</h2>
+<ul>
+  <li>Which way was easiest? Why?</li>
+  <li>Which way asked the least of your fingers?</li>
+  <li>What would you take from this to a hard boulder?</li>
+</ul>
+<p>The third question is the main one. Sometimes you find out that your first choice was a habit, not the best solution.</p>
+<h2>Can't find a third way?</h2>
+<p>Give yourself one constraint:</p>
+<ul>
+  <li>Leave out one foothold.</li>
+  <li>Reach only when your hip is against the wall.</li>
+  <li>Match hands on at least one hold.</li>
+  <li>Finish the boulder with the other hand.</li>
+</ul>
+<p>Not every boulder has three solutions, and that's fine. If nothing comes up after a few minutes, move on to another one.</p>
+<h2>Why it works, and what we don't know yet</h2>
+<p>In a study of 21 high-level male climbers, those who found more solutions to an easy boulder also got further on a different, hard one. They may simply be better climbers, so this doesn't prove that the drill makes you better.</p>
+<p>There is a hint from outside climbing too. Two reviews from 2024 found that mixed practice, instead of repeating the same movement in a row, helped people remember movements and transfer them to a new situation. In the lab this was clear; in real training, much less so. In young people there was almost no difference. The reviews looked at mixing different tasks, not at this drill.</p>
+<p>I use it because I see the result on the wall: climbers who have three options don't panic when the first one doesn't work.</p>
+<h2>With friends</h2>
+<p>Each person shows a solution, and everyone else has to climb it exactly that way. People with a different height and style will push you into movement you would never have chosen. It's also the most fun you can have on an easy day.</p>""",
+    faq=[("How many times a week?", "Once is enough. Do it right after your warm-up, or give it the easy session of the week."),
+         ("Isn't it a waste of time on easy boulders?", "On a hard boulder you're busy holding on. An easy one leaves you room to feel what your body is doing, and that makes it easier to learn something new.")],
+    sources=["https://doi.org/10.1002/ejsc.70024", "https://doi.org/10.3389/fpsyg.2024.1377122", "https://doi.org/10.1038/s41598-024-65753-3"])
+SOURCE_TITLES.update({
+    "ejsc.70024": "The Impact of Functional Movement Variability and Movement Creativity on Sport Climbing Performance (European Journal of Sport Science, 2025)",
+    "fpsyg.2024.1377122": "The effect of contextual interference on transfer in motor learning: a systematic review and meta-analysis (Frontiers in Psychology, 2024)",
+    "s41598-024-65753-3": "High contextual interference improves retention in motor learning: systematic review and meta-analysis (Scientific Reports, 2024)",
+})
